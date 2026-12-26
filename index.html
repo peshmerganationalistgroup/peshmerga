@@ -1,0 +1,1610 @@
+<!doctype html>
+<html lang="ckb" dir="rtl" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>گروپی نەتەوەیی پێشمەرگە</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  darkMode: ['selector', '[data-theme="dark"]'],
+  theme: {
+    extend: {
+      fontFamily: {
+        kufi: ['"Noto Kufi Arabic"', 'Tahoma', 'sans-serif'],
+        naskh: ['"Noto Naskh Arabic"', 'Tahoma', 'serif'],
+      },
+      colors: {
+        obsidian: '#071310',
+        panel: '#0c1f1a',
+        crimson: '#e63946',
+        emeraldGlow: '#2ecc71',
+        solar: '#f7b718',
+      }
+    }
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #071310;
+    --bg-elevated: rgba(12, 31, 26, 0.72);
+    --bg-solid: #0d221c;
+    --ink: #eef4f0;
+    --muted: #98b0a5;
+    --border: rgba(46, 204, 113, 0.18);
+    --border-strong: rgba(247, 183, 24, 0.42);
+    --red: #e63946;
+    --green: #2ecc71;
+    --gold: #f7b718;
+    --glow: 0 18px 50px rgba(0, 0, 0, 0.45);
+    --grid-line: rgba(46, 204, 113, 0.08);
+    color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    --bg: #f3f6f4;
+    --bg-elevated: rgba(255, 255, 255, 0.84);
+    --bg-solid: #ffffff;
+    --ink: #10201a;
+    --muted: #4b6157;
+    --border: rgba(13, 43, 34, 0.12);
+    --border-strong: rgba(230, 57, 70, 0.35);
+    --red: #c41e2b;
+    --green: #1e8f4e;
+    --gold: #d99700;
+    --glow: 0 14px 36px rgba(13, 43, 34, 0.1);
+    --grid-line: rgba(13, 43, 34, 0.05);
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 84px;
+    font-size: 16px;
+  }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Noto Naskh Arabic", Tahoma, serif;
+    line-height: 1.85;
+    overflow-x: hidden;
+    transition: background-color 0.35s ease, color 0.35s ease;
+  }
+  h1, h2, h3, h4, nav, button, .font-kufi {
+    font-family: "Noto Kufi Arabic", Tahoma, sans-serif;
+  }
+
+  /* Subtle ambient cyber-grid background */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Glassmorphism surface */
+  .glass {
+    background: var(--bg-elevated);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid var(--border);
+    box-shadow: var(--glow);
+  }
+
+  .glass-card {
+    background: var(--bg-elevated);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid var(--border);
+    border-radius: 1.15rem;
+    transition: transform 0.28s cubic-bezier(.2,.7,.2,1), border-color 0.28s ease, box-shadow 0.28s ease;
+  }
+  .glass-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--border-strong);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32), 0 0 24px rgba(247, 183, 24, 0.12);
+  }
+
+  /* Flag accent strip */
+  .flag-strip {
+    height: 3px;
+    background: linear-gradient(90deg, #e63946, #ffffff, #2ecc71, #f7b718, #e63946);
+    background-size: 240% 100%;
+    animation: flagFlow 10s linear infinite;
+  }
+  @keyframes flagFlow {
+    to { background-position: 240% 0; }
+  }
+
+  /* Intro splash curtain */
+  #intro {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.25rem;
+    background: radial-gradient(circle at 50% 42%, #13392f 0%, #071310 68%);
+    color: var(--gold);
+    animation: introOut 0.7s 1.35s cubic-bezier(.7,0,.3,1) forwards;
+    pointer-events: none;
+  }
+  @keyframes introOut {
+    to { opacity: 0; transform: translateY(-28px); visibility: hidden; }
+  }
+  .sun-emblem {
+    background: radial-gradient(circle, #fff3b0 0%, #f7b718 60%, #d97706 100%);
+    filter: drop-shadow(0 0 22px rgba(247, 183, 24, 0.55));
+    animation: slowSpin 38s linear infinite;
+  }
+  @keyframes slowSpin {
+    to { transform: rotate(360deg); }
+  }
+
+  /* Hero section */
+  .hero-wrap {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 95%, rgba(247, 183, 24, 0.18), transparent 65%),
+      radial-gradient(ellipse 60% 45% at 20% 20%, rgba(230, 57, 70, 0.14), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 85% 25%, rgba(46, 204, 113, 0.16), transparent 60%),
+      linear-gradient(180deg, #06120f 0%, #0b241d 60%, #071310 100%);
+  }
+  :root[data-theme="light"] .hero-wrap {
+    background:
+      radial-gradient(ellipse 80% 55% at 50% 95%, rgba(247, 183, 24, 0.22), transparent 65%),
+      linear-gradient(180deg, #0d2b22 0%, #164437 65%, #0d2b22 100%);
+  }
+
+  .mountain-back {
+    clip-path: polygon(0 64%, 13% 38%, 27% 58%, 44% 16%, 59% 52%, 75% 24%, 89% 56%, 100% 34%, 100% 100%, 0 100%);
+  }
+  .mountain-mid {
+    clip-path: polygon(0 74%, 16% 42%, 31% 66%, 48% 26%, 64% 64%, 79% 36%, 92% 68%, 100% 44%, 100% 100%, 0 100%);
+  }
+  .mountain-front {
+    clip-path: polygon(0 58%, 18% 82%, 36% 48%, 54% 80%, 72% 46%, 88% 82%, 100% 54%, 100% 100%, 0 100%);
+  }
+
+  /* Scroll progress */
+  #scroll-prog {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    z-index: 60;
+    background: linear-gradient(90deg, #2ecc71, #f7b718, #e63946);
+    transform-origin: right;
+    transform: scaleX(0);
+  }
+
+  /* Timeline line & glowing nodes */
+  .timeline-track {
+    border-inline-start: 2px solid rgba(247, 183, 24, 0.45);
+    padding-inline-start: 1.5rem;
+  }
+  .timeline-node {
+    position: relative;
+  }
+  .timeline-node::before {
+    content: "";
+    position: absolute;
+    inset-inline-start: calc(-1.5rem - 7px);
+    top: 1.4rem;
+    width: 12px;
+    height: 12px;
+    border-radius: 9999px;
+    background: var(--red);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 14px rgba(230, 57, 70, 0.7);
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(.2,.7,.2,1);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Hide scrollbars on horizontal mobile nav */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #intro, .sun-emblem, .flag-strip { animation: none !important; }
+    #intro { display: none !important; }
+    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+    html { scroll-behavior: auto; }
+  }
+</style>
+</head>
+<body class="bg-grid min-h-screen flex flex-col">
+
+<!-- Scroll progress bar -->
+<div id="scroll-prog"></div>
+
+<!-- Intro Splash Curtain -->
+<div id="intro" aria-hidden="true">
+  <div id="intro-sun" class="sun-emblem w-28 h-28 sm:w-32 sm:h-32"></div>
+  <p class="font-kufi font-extrabold text-xl sm:text-2xl tracking-wide text-center px-4">گروپی نەتەوەیی پێشمەرگە</p>
+</div>
+
+<!-- Top Archive Utility Bar -->
+<div class="bg-[#050d0b] text-[#c7d9d1] text-xs border-b border-white/10">
+  <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <span class="inline-block w-2 h-2 rounded-full bg-[#2ecc71] shadow-[0_0_8px_#2ecc71]"></span>
+      <span class="font-kufi">ئەرشیفی مێژووی کورد و پێشمەرگە</span>
+    </div>
+    <div class="flex items-center gap-2">
+      <span id="owner-badge" class="hidden px-2.5 py-0.5 rounded-full bg-[#f7b718]/20 text-[#f7b718] border border-[#f7b718]/40 font-kufi text-[11px]">خاوەن</span>
+      <button id="owner-auth-btn" type="button" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-[#eef4f0] font-kufi transition flex items-center gap-1.5 cursor-pointer">
+        <span id="auth-icon">🔒</span>
+        <span id="auth-label">دەروازەی خاوەن</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Glass Navigation -->
+<header class="sticky top-0 z-40 glass border-x-0 border-t-0">
+  <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
+    <!-- Brand -->
+    <a href="#top" class="flex items-center gap-3 shrink-0 group">
+      <div id="brand-sun" class="sun-emblem w-10 h-10 sm:w-11 sm:h-11 shrink-0"></div>
+      <div class="leading-tight">
+        <div class="font-kufi font-extrabold text-sm sm:text-base md:text-lg text-[var(--ink)] group-hover:text-[var(--gold)] transition">گروپی نەتەوەیی پێشمەرگە</div>
+        <div class="text-[11px] text-[var(--muted)] hidden sm:block">Peshmerga Nationalist Group</div>
+      </div>
+    </a>
+
+    <!-- Dynamic Menu -->
+    <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full" id="nav-links" aria-label="بەشەکانی ماڵپەڕ"></nav>
+  </div>
+  <div class="flag-strip"></div>
+</header>
+
+<!-- Breaking / Latest Ticker -->
+<div id="ticker-bar" class="hidden bg-[var(--bg-solid)] border-b border-[var(--border)]">
+  <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3 text-sm overflow-hidden">
+    <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--red)] text-white font-kufi text-xs font-bold">نوێترین</span>
+    <span id="ticker-text" class="truncate text-[var(--ink)] font-medium"></span>
+  </div>
+</div>
+
+<!-- Futuristic Hero Section -->
+<section id="top" class="hero-wrap text-white pt-16 pb-36 sm:pt-24 sm:pb-48 relative">
+  <!-- Radiant 21-ray sun positioned behind mountain crest -->
+  <div id="hero-sun" class="sun-emblem absolute inset-inline-end-[6%] sm:inset-inline-end-[10%] bottom-14 sm:bottom-20 w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80 opacity-90 pointer-events-none"></div>
+
+  <!-- Subtle futuristic horizon grid glow -->
+  <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#f7b718]/10 to-transparent pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-4 relative z-10">
+    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-kufi text-[#ffd86b] mb-6">
+      <span class="w-2 h-2 rounded-full bg-[#e63946] animate-pulse"></span>
+      <span>ئەرشیفی مێژوویی و هەواڵ</span>
+    </div>
+
+    <h1 class="font-kufi font-extrabold text-3xl sm:text-5xl md:text-6xl leading-tight mb-4 max-w-3xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
+      گروپی نەتەوەیی <span class="text-[#f7b718]">پێشمەرگە</span>
+    </h1>
+    <p class="text-base sm:text-xl text-[#d6e5de] max-w-2xl mb-8 leading-relaxed">
+      ئەرشیفی مێژووی کورد و پێشمەرگە — تۆمارکردنی یادەوەری، بەڵگەنامە، و هەواڵە نیشتمانییەکان لە چوارچێوەیەکی مۆدێرن و پارێزراودا.
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#posts" class="px-6 py-3 rounded-xl bg-gradient-to-l from-[#e63946] to-[#b51f2b] hover:brightness-110 text-white font-kufi font-bold text-sm shadow-lg shadow-[#e63946]/25 transition">
+        بینینی بابەتەکان
+      </a>
+      <a href="#time" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-kufi font-bold text-sm transition">
+        هێڵی مێژوو
+      </a>
+    </div>
+  </div>
+
+  <!-- Parallax Mountain Layers -->
+  <div id="m-back" class="mountain-back absolute inset-x-0 bottom-0 h-44 sm:h-56 bg-[#133b30]/80 pointer-events-none"></div>
+  <div id="m-mid" class="mountain-mid absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-[#0d2a22] pointer-events-none"></div>
+  <div id="m-front" class="mountain-front absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-[var(--bg)] pointer-events-none transition-colors duration-300"></div>
+</section>
+
+<!-- Main Content -->
+<main class="max-w-6xl mx-auto px-4 w-full flex-1 space-y-16 sm:space-y-24 pb-20">
+
+  <!-- Owner Edit Notice / Menu Editor Drawer -->
+  <div id="menu-editor-panel" class="hidden glass rounded-2xl p-5 sm:p-6 border border-[var(--gold)]/40"></div>
+
+  <!-- Nowruz Countdown & Key Stats -->
+  <section class="reveal space-y-6 -mt-8 relative z-20">
+    <div class="glass rounded-2xl p-5 sm:p-7">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="text-center md:text-start">
+          <div class="text-xs font-kufi text-[var(--gold)] uppercase tracking-wider mb-1">ژماردنی پێچەوانە</div>
+          <h2 id="nowruz-title" class="font-kufi font-bold text-xl sm:text-2xl text-[var(--ink)]">ماوە بۆ نەورۆز</h2>
+        </div>
+        <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 w-full md:w-auto">
+          <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+            <div id="cd-days" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--gold)]">٠</div>
+            <div class="text-[11px] sm:text-xs text-[var(--muted)]">ڕۆژ</div>
+          </div>
+          <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+            <div id="cd-hours" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--gold)]">٠</div>
+            <div class="text-[11px] sm:text-xs text-[var(--muted)]">کاتژمێر</div>
+          </div>
+          <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+            <div id="cd-mins" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--gold)]">٠</div>
+            <div class="text-[11px] sm:text-xs text-[var(--muted)]">خولەک</div>
+          </div>
+          <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+            <div id="cd-secs" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--red)]">٠</div>
+            <div class="text-[11px] sm:text-xs text-[var(--muted)]">چرکە</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Key Stats Strip -->
+    <div id="stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+  </section>
+
+  <!-- Upcoming Kurdish Anniversaries -->
+  <section class="reveal">
+    <div class="flex items-center justify-between gap-4 mb-6">
+      <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">یادە نزیکەکان</h2>
+      <span class="text-xs text-[var(--muted)] font-kufi">٣ یادی داهاتوو</span>
+    </div>
+    <div id="anniversaries-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
+  </section>
+
+  <!-- Topic Cards (بەشەکان) -->
+  <section id="sections" class="reveal">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+      <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">بەشەکان</h2>
+      <button id="add-card-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--green)] hover:brightness-110 text-white font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
+        + بەشی نوێ
+      </button>
+    </div>
+    <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+  </section>
+
+  <!-- Owner Publishing Panel (Posts) -->
+  <section id="publish-panel" class="hidden glass rounded-2xl p-5 sm:p-7 border border-[var(--gold)]/40">
+    <div class="flex items-center justify-between gap-3 mb-5">
+      <h2 class="font-kufi font-bold text-lg sm:text-xl text-[var(--gold)]">پانێڵی بڵاوکردنەوەی خاوەن</h2>
+      <button id="cancel-post-edit" type="button" class="hidden px-3 py-1 rounded-lg bg-white/10 text-xs font-kufi hover:bg-white/20 cursor-pointer">پاشگەزبوونەوە</button>
+    </div>
+    <form id="post-form" class="space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="md:col-span-2">
+          <label class="block text-xs font-kufi text-[var(--muted)] mb-1">ناونیشان</label>
+          <input id="post-title" type="text" required placeholder="ناونیشانی بابەت…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
+        </div>
+        <div>
+          <label class="block text-xs font-kufi text-[var(--muted)] mb-1">بەش</label>
+          <select id="post-cat" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]"></select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-kufi text-[var(--muted)] mb-1">بەستەری وێنە (ئارەزوومەندانە)</label>
+        <input id="post-img" type="url" placeholder="https://..." dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
+      </div>
+      <div>
+        <label class="block text-xs font-kufi text-[var(--muted)] mb-1">دەقی بابەت</label>
+        <textarea id="post-body" rows="5" required placeholder="ناوەڕۆکی بابەت لێرە بنووسە…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]"></textarea>
+      </div>
+      <div class="flex flex-wrap items-center gap-3">
+        <button id="post-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-[#2ecc71] to-[#1e8f4e] text-white font-kufi font-bold text-sm hover:brightness-110 transition cursor-pointer">
+          بڵاوی بکەرەوە
+        </button>
+        <span id="post-status" class="text-sm font-kufi text-[var(--gold)]" role="status"></span>
+      </div>
+    </form>
+  </section>
+
+  <!-- Archive / Posts (بابەتەکان) -->
+  <section id="posts" class="reveal">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+      <div class="flex items-center gap-3">
+        <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">بابەتەکان</h2>
+        <span id="active-filter-pill" class="hidden px-3 py-1 rounded-full bg-[var(--red)]/15 text-[var(--red)] border border-[var(--red)]/30 text-xs font-kufi items-center gap-1.5">
+          <span id="active-filter-name"></span>
+          <button id="clear-filter-btn" type="button" class="hover:text-[var(--ink)] cursor-pointer">✕</button>
+        </span>
+      </div>
+      <div class="relative w-full md:w-80">
+        <input id="search-input" type="search" placeholder="گەڕان لە بابەتەکان…" class="w-full px-4 py-2.5 rounded-full bg-[var(--bg-solid)] border border-[var(--border)] text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
+      </div>
+    </div>
+
+    <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+  </section>
+
+  <!-- Image Gallery (گەلەری) -->
+  <section id="gallery-section" class="reveal hidden">
+    <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3 mb-6">گەلەری</h2>
+    <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+  </section>
+
+  <!-- Historical Timeline (هێڵی مێژوو) -->
+  <section id="time" class="reveal">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
+      <h2 id="timeline-heading" class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">هێڵی مێژوو</h2>
+      <button id="add-timeline-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--green)] hover:brightness-110 text-white font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
+        + ڕووداوی نوێ
+      </button>
+    </div>
+    <ol id="timeline-list" class="timeline-track space-y-4"></ol>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-[#050d0b] text-[#d6e5de] border-t border-white/10 mt-auto">
+  <div class="flag-strip"></div>
+  <div class="max-w-6xl mx-auto px-4 py-10 text-center space-y-2">
+    <div class="font-kufi font-extrabold text-lg sm:text-xl text-[#f7b718]">گروپی نەتەوەیی پێشمەرگە</div>
+    <div class="text-sm text-[#98b0a5]" dir="ltr">Peshmerga Nationalist Group</div>
+    <div class="text-xs text-[#6f877d] pt-2">ئەرشیفی مێژووی کورد و پێشمەرگە © ٢٠٢٦</div>
+  </div>
+</footer>
+
+<!-- Floating Utility Controls -->
+<div class="fixed left-3 bottom-4 z-40 flex flex-col gap-2">
+  <button id="btn-top" type="button" title="بۆ سەرەوە" class="hidden w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--gold)] font-bold text-lg hover:scale-105 transition cursor-pointer">↑</button>
+  <button id="btn-theme" type="button" title="گۆڕینی دۆخ" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--gold)] text-lg hover:scale-105 transition cursor-pointer">☾</button>
+  <button id="btn-font-inc" type="button" title="گەورەکردنی دەق" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--ink)] font-kufi text-xs font-bold hover:scale-105 transition cursor-pointer">A+</button>
+  <button id="btn-font-dec" type="button" title="بچووککردنەوەی دەق" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--ink)] font-kufi text-xs font-bold hover:scale-105 transition cursor-pointer">A−</button>
+</div>
+
+<!-- Lightbox Modal -->
+<div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm p-4 flex items-center justify-center cursor-zoom-out">
+  <img id="lightbox-img" src="" alt="" class="max-w-[94vw] max-h-[88vh] rounded-xl border border-white/20 shadow-2xl">
+</div>
+
+<!-- Generic Custom Modal (Confirm / Alert / Owner Auth / Read More) -->
+<div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 flex items-center justify-center">
+  <div class="glass rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-6 border border-[var(--border-strong)] relative">
+    <div class="flex items-center justify-between gap-4 mb-4">
+      <h3 id="modal-title" class="font-kufi font-bold text-lg text-[var(--gold)]"></h3>
+      <button id="modal-close" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm flex items-center justify-center cursor-pointer">✕</button>
+    </div>
+    <div id="modal-body" class="space-y-4"></div>
+  </div>
+</div>
+
+<!-- Toast Notification -->
+<div id="toast" class="hidden fixed bottom-5 right-4 z-50 px-5 py-3 rounded-xl glass border border-[var(--gold)]/50 text-sm font-kufi text-[var(--ink)] shadow-2xl"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getAuth,
+  signInAnonymously,
+  signInWithCustomToken,
+  onAuthStateChanged,
+  signInWithEmailAndPassword,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  deleteDoc,
+  collection,
+  onSnapshot,
+  getDoc
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+/* -----------------------------------------------------------
+   0. OWNER SECURITY CONFIGURATION (ڕێکخستنی ئاسایشی خاوەن)
+   Locked strictly to your Firebase User UID.
+   
+   Recommended Firestore Security Rules:
+   match /artifacts/{appId}/public/data/{document=**} {
+     allow read: if true;
+     allow write: if request.auth != null && request.auth.uid == "UpymHBXvn6Ui0Z0Ql3NZFrd27Rb2";
+   }
+----------------------------------------------------------- */
+const OWNER_UID = "UpymHBXvn6Ui0Z0Ql3NZFrd27Rb2";
+
+/* -----------------------------------------------------------
+   1. 21-Ray Kurdish Sun Clip-Path Generator
+----------------------------------------------------------- */
+const sunPoints = [];
+for (let i = 0; i < 42; i++) {
+  const angle = (i * Math.PI) / 21 - Math.PI / 2;
+  const radius = i % 2 ? 27 : 50;
+  sunPoints.push(`${50 + radius * Math.cos(angle)}% ${50 + radius * Math.sin(angle)}%`);
+}
+const sunPolygon = `polygon(${sunPoints.join(',')})`;
+['intro-sun', 'brand-sun', 'hero-sun'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.style.clipPath = sunPolygon;
+});
+
+/* -----------------------------------------------------------
+   2. Default Seed Data (renders immediately even before sync)
+----------------------------------------------------------- */
+const DEFAULT_MENU = {
+  home: 'سەرەکی',
+  time: 'هێڵی مێژوو',
+  cats: [
+    { id: 'history', name: 'مێژوو' },
+    { id: 'peshmerga', name: 'پێشمەرگە' },
+    { id: 'anfal', name: 'ئەنفال و جینۆساید' },
+    { id: 'docs', name: 'بەڵگەنامە' },
+    { id: 'news', name: 'هەواڵ' }
+  ]
+};
+
+const DEFAULT_CARDS = [
+  { id: 's1', title: 'مێژوو', text: 'لە دەوڵەتە کوردییەکانی سەدەکانی ناوەڕاستەوە تا هەرێمی کوردستانی ئەمڕۆ.', order: 1 },
+  { id: 's2', title: 'پێشمەرگە', text: 'واتە ئەو کەسەی ڕووبەڕووی مەرگ دەبێتەوە. ئەمڕۆ هێزی فەرمیی هەرێمی کوردستانە.', order: 2 },
+  { id: 's3', title: 'ئەنفال و هەڵەبجە', text: 'دوو لە قووڵترین برینەکان لە یادەوەریی گەلی کورددا.', order: 3 },
+  { id: 's4', title: 'ئاڵای کوردستان', text: 'سوور بۆ خوێنی شەهیدان، سپی بۆ ئاشتی، سەوز بۆ خاک، و خۆرێکی ٢١ تیشکی بۆ نەورۆز.', order: 4 }
+];
+
+const DEFAULT_TIMELINE = [
+  { id: 't01', year: '١١٧١', text: 'سەلاحەدینی ئەیووبی دەوڵەتی ئەیووبی دامەزراند و لە ١١٨٧ قودسی گرتەوە.' },
+  { id: 't02', year: '١٥٩٧', text: 'شەرەفخانی بەدلیسی «شەرەفنامە»ی تەواو کرد.' },
+  { id: 't03', year: '١٦٩٢', text: 'ئەحمەدی خانی «مەم و زین»ی نووسی.' },
+  { id: 't04', year: '١٨٩٨', text: 'یەکەم ڕۆژنامەی کوردی بە ناوی «کوردستان» لە قاهیرە دەرچوو.' },
+  { id: 't05', year: '١٩٢٠–١٩٢٣', text: 'پەیمانی سیڤەر دەرگای ئۆتۆنۆمی و سەربەخۆیی کردەوە، بەڵام پەیمانی لۆزان دایخست.' },
+  { id: 't06', year: '١٩٤٦', text: 'کۆماری کوردستان لە مەهاباد بە سەرۆکایەتیی قازی محەممەد دامەزرا.' },
+  { id: 't07', year: '١٩٦١', text: 'شۆڕشی ئەیلوول بە ڕابەرایەتیی مەلا مستەفا بارزانی دەستی پێکرد.' },
+  { id: 't08', year: '١٩٧٥', text: 'دوای ڕێککەوتنی جەزائیر شۆڕش هەرەسی هێنا. هەر لەو ساڵەدا یەکێتیی نیشتمانیی کوردستان دامەزرا.' },
+  { id: 't09', year: '١٩٨٣', text: 'نزیکەی ٨٠٠٠ پیاو و کوڕی بارزانی بێسەروشوێن کران.' },
+  { id: 't10', year: '١٩٨٨', text: 'لە شاڵاوەکانی ئەنفالدا دەیان هەزار مەدەنی کوژران. کیمیابارانی هەڵەبجە لە ١٦ی ئازار نزیکەی ٥٠٠٠ کەسی شەهید کرد.' },
+  { id: 't11', year: '١٩٩١–١٩٩٢', text: 'ڕاپەڕین و کۆڕەو، پاشان یەکەم پەرلەمان و حکومەتی هەرێم.' },
+  { id: 't12', year: '١٩٩٤–١٩٩٨', text: 'شەڕی ناوخۆی پارتی و یەکێتی، کە بە ڕێککەوتنی واشنتۆن کۆتایی هات.' },
+  { id: 't13', year: '٢٠٠٥', text: 'دەستووری نوێی عێراق دانی بە هەرێمی کوردستاندا نا.' },
+  { id: 't14', year: '٢٠١٤', text: 'داعش جینۆسایدی ئێزدییەکانی شنگالی کرد. پێشمەرگە بە پشتیوانیی ئاسمانیی هاوپەیمانان بەرەنگاری بووەوە.' },
+  { id: 't15', year: '٢٠١٧', text: 'لە ڕیفراندۆمی سەربەخۆییدا نزیکەی ٩٣٪ گوتیان «بەڵێ». دوای چەند هەفتەیەک هێزەکانی عێراق کەرکووکیان گرتەوە.' },
+  { id: 't16', year: '٢٠٢٦', text: 'لە ٢١ی ئەیلوولدا یەکخستنەوەی هێزەکانی پێشمەرگە بە فەرمی ڕاگەیەنرا.' }
+];
+
+const SEED_POSTS = [
+  {
+    id: 'seed-1',
+    title: 'میراتی پێشمەرگە و بەرگری لە خاک و کەرامەت',
+    cat: 'peshmerga',
+    date: '2026/09/21',
+    ts: 1758412800000,
+    img: 'https://placehold.co/800x500/0d2b22/f7b718?text=Peshmerga+Archive',
+    body: 'پێشمەرگە تەنیا ناوێک نییە، بەڵکو فەلسەفەی خۆڕاگری و پاراستنی ژیان و شکۆی مرۆڤی کوردە. لە سەرجەم قۆناغە سەختەکانی مێژووی هاوچەرخدا، هێزی پێشمەرگە قەڵغانی سەرەکیی بەرگری بووە.'
+  },
+  {
+    id: 'seed-2',
+    title: 'ڕۆژنامەی کوردستان ١٨٩٨: دەستپێکی وشیاریی نەتەوەیی',
+    cat: 'history',
+    date: '2026/04/22',
+    ts: 1745280000000,
+    img: 'https://placehold.co/800x500/133b30/eef4f0?text=Kurdistan+1898',
+    body: 'لە ٢٢ی نیسانی ١٨٩٨ یەکەم ژمارەی ڕۆژنامەی «کوردستان» لە قاهیرە لەلایەن میقداد مەدحەت بەدرخانەوە دەرچوو. ئەم ڕۆژە بوو بە ڕۆژی ڕۆژنامەگەریی کوردی و وەرچەرخانێک لە پاراستنی زمان و فەرهەنگی کوردیدا.'
+  },
+  {
+    id: 'seed-3',
+    title: 'یادەوەریی هەڵەبجە و ئەنفال لە ویژدانی مرۆڤایەتیدا',
+    cat: 'anfal',
+    date: '2026/03/16',
+    ts: 1742083200000,
+    img: 'https://placehold.co/800x500/2a0f12/e63946?text=Halabja+%26+Anfal',
+    body: 'تۆمارکردن و پاراستنی بەڵگەنامەکانی ئەنفال و کیمیابارانی هەڵەبجە ئەرکێکی نیشتمانی و مێژووییە بۆ ئەوەی نەوەکانی داهاتوو قوربانیدانی گەلەکەیان لەبیر نەکەن.'
+  }
+];
+
+/* -----------------------------------------------------------
+   3. State & Helpers
+----------------------------------------------------------- */
+let app, db, auth;
+let currentUser = null;
+let ownerDocUid = null;
+let isOwner = false;
+let unsubSections = null;
+let unsubPosts = null;
+
+let menu = structuredClone(DEFAULT_MENU);
+let cardsMap = Object.fromEntries(DEFAULT_CARDS.map(c => [c.id, c]));
+let timelineMap = Object.fromEntries(DEFAULT_TIMELINE.map(t => [t.id, t]));
+let posts = [...SEED_POSTS];
+let activeFilter = '';
+let editingPostId = null;
+
+const $ = s => document.querySelector(s);
+const arNum = n => Number(n).toLocaleString('ar-EG');
+const parseYearNum = s => parseInt(String(s || '').replace(/[٠-٩۰-۹]/g, d => d.charCodeAt(0) & 15)) || 0;
+
+function toast(msg, ms = 3200) {
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => t.classList.add('hidden'), ms);
+}
+
+function openModal(title, renderFn) {
+  $('#modal-title').textContent = title;
+  const body = $('#modal-body');
+  body.innerHTML = '';
+  renderFn(body);
+  $('#modal-backdrop').classList.remove('hidden');
+}
+
+function closeModal() {
+  $('#modal-backdrop').classList.add('hidden');
+}
+
+$('#modal-close').addEventListener('click', closeModal);
+$('#modal-backdrop').addEventListener('click', e => {
+  if (e.target.id === 'modal-backdrop') closeModal();
+});
+
+function confirmModal(message, onConfirm) {
+  openModal('دڵنیاکردنەوە', body => {
+    const p = document.createElement('p');
+    p.className = 'text-[var(--ink)]';
+    p.textContent = message;
+    body.appendChild(p);
+    const row = document.createElement('div');
+    row.className = 'flex items-center gap-3 pt-2';
+    const yes = document.createElement('button');
+    yes.type = 'button';
+    yes.className = 'px-5 py-2 rounded-xl bg-[var(--red)] text-white font-kufi text-sm font-bold cursor-pointer';
+    yes.textContent = 'بەڵێ، بیسڕەوە';
+    yes.onclick = () => { closeModal(); onConfirm(); };
+    const no = document.createElement('button');
+    no.type = 'button';
+    no.className = 'px-5 py-2 rounded-xl bg-white/10 text-[var(--ink)] font-kufi text-sm cursor-pointer';
+    no.textContent = 'پاشگەزبوونەوە';
+    no.onclick = closeModal;
+    row.append(yes, no);
+    body.appendChild(row);
+  });
+}
+
+/* -----------------------------------------------------------
+   4. Static Widgets: Countdown, Stats, Anniversaries
+----------------------------------------------------------- */
+function updateCountdown() {
+  const now = new Date();
+  let target = new Date(now.getFullYear(), 2, 21);
+  if (now.getMonth() === 2 && now.getDate() === 21) {
+    $('#nowruz-title').textContent = 'نەورۆزتان پیرۆز بێت!';
+    $('#cd-days').textContent = '٠';
+    $('#cd-hours').textContent = '٠';
+    $('#cd-mins').textContent = '٠';
+    $('#cd-secs').textContent = '٠';
+    return;
+  }
+  if (target < now) target.setFullYear(target.getFullYear() + 1);
+  let s = Math.max(0, Math.floor((target - now) / 1000));
+  const d = Math.floor(s / 86400); s %= 86400;
+  const h = Math.floor(s / 3600); s %= 3600;
+  const m = Math.floor(s / 60); s %= 60;
+  $('#cd-days').textContent = arNum(d);
+  $('#cd-hours').textContent = arNum(h);
+  $('#cd-mins').textContent = arNum(m);
+  $('#cd-secs').textContent = arNum(s);
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function renderStats() {
+  const data = [
+    [30, 'ملیۆن کورد و زیاتر'],
+    [4, 'پارچەی کوردستان'],
+    [21, 'تیشکی خۆری ئاڵا'],
+    [128, 'ساڵ ڕۆژنامەگەریی کوردی']
+  ];
+  const grid = $('#stats-grid');
+  grid.innerHTML = '';
+  data.forEach(([num, label]) => {
+    const card = document.createElement('div');
+    card.className = 'glass-card p-5 text-center';
+    const strong = document.createElement('div');
+    strong.className = 'font-kufi font-extrabold text-3xl text-[var(--gold)] mb-1';
+    strong.textContent = arNum(num);
+    const span = document.createElement('div');
+    span.className = 'text-xs sm:text-sm text-[var(--muted)]';
+    span.textContent = label;
+    card.append(strong, span);
+    grid.appendChild(card);
+  });
+}
+renderStats();
+
+function renderAnniversaries() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const events = [
+    [1, 22, 'کۆماری کوردستان (١٩٤٦)'],
+    [3, 16, 'کیمیابارانی هەڵەبجە'],
+    [3, 21, 'نەورۆز'],
+    [4, 14, 'یادی ئەنفال'],
+    [4, 22, 'ڕۆژی ڕۆژنامەگەریی کوردی'],
+    [9, 11, 'شۆڕشی ئەیلوول'],
+    [12, 17, 'ڕۆژی ئاڵای کوردستان']
+  ].map(([m, d, title]) => {
+    const dt = new Date(today.getFullYear(), m - 1, d);
+    if (dt < today) dt.setFullYear(dt.getFullYear() + 1);
+    const days = Math.round((dt - today) / 864e5);
+    return { m, d, title, days };
+  }).sort((a, b) => a.days - b.days).slice(0, 3);
+
+  const grid = $('#anniversaries-grid');
+  grid.innerHTML = '';
+  events.forEach(ev => {
+    const card = document.createElement('div');
+    card.className = 'glass-card p-5 border-t-4 border-t-[var(--red)]';
+    const h3 = document.createElement('h3');
+    h3.className = 'font-kufi font-bold text-base text-[var(--ink)] mb-1';
+    h3.textContent = ev.title;
+    const date = document.createElement('p');
+    date.className = 'text-sm text-[var(--muted)] mb-2';
+    date.textContent = `${arNum(ev.d)} / ${arNum(ev.m)}`;
+    const badge = document.createElement('span');
+    badge.className = 'inline-block px-3 py-1 rounded-full text-xs font-kufi bg-[var(--gold)]/15 text-[var(--gold)] border border-[var(--gold)]/30';
+    badge.textContent = ev.days === 0 ? 'ئەمڕۆیە!' : `${arNum(ev.days)} ڕۆژی ماوە`;
+    card.append(h3, date, badge);
+    grid.appendChild(card);
+  });
+}
+renderAnniversaries();
+
+/* -----------------------------------------------------------
+   5. Dynamic Rendering: Menu, Cards, Posts, Gallery, Timeline
+----------------------------------------------------------- */
+function renderMenu() {
+  const nav = $('#nav-links');
+  nav.innerHTML = '';
+
+  const makeBtn = (label, filterId) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.textContent = label;
+    const isActive = activeFilter === filterId;
+    b.className = `px-3 py-1.5 rounded-lg text-xs sm:text-sm font-kufi whitespace-nowrap transition cursor-pointer ${
+      isActive ? 'bg-[var(--red)] text-white' : 'text-[var(--ink)] hover:bg-white/10'
+    }`;
+    b.onclick = () => {
+      activeFilter = filterId;
+      renderMenu();
+      renderPosts();
+      $('#posts').scrollIntoView({ behavior: 'smooth' });
+    };
+    return b;
+  };
+
+  nav.appendChild(makeBtn(menu.home || 'سەرەکی', ''));
+  (menu.cats || []).forEach(cat => nav.appendChild(makeBtn(cat.name, cat.id)));
+
+  const tLink = document.createElement('a');
+  tLink.href = '#time';
+  tLink.textContent = menu.time || 'هێڵی مێژوو';
+  tLink.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-kufi whitespace-nowrap text-[var(--gold)] hover:bg-white/10 transition';
+  nav.appendChild(tLink);
+
+  if (isOwner) {
+    const editBtn = document.createElement('button');
+    editBtn.type = 'button';
+    editBtn.textContent = '✎ مێنۆ';
+    editBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-kufi whitespace-nowrap bg-[var(--gold)]/20 text-[var(--gold)] border border-[var(--gold)]/40 cursor-pointer';
+    editBtn.onclick = openMenuEditor;
+    nav.appendChild(editBtn);
+  }
+
+  $('#timeline-heading').textContent = menu.time || 'هێڵی مێژوو';
+
+  // Sync post category select
+  const sel = $('#post-cat');
+  const prev = sel.value;
+  sel.innerHTML = '';
+  (menu.cats || []).forEach(cat => {
+    const opt = document.createElement('option');
+    opt.value = cat.id;
+    opt.textContent = cat.name;
+    sel.appendChild(opt);
+  });
+  if (prev) sel.value = prev;
+}
+
+function renderCards() {
+  const grid = $('#cards-grid');
+  grid.innerHTML = '';
+  const list = Object.values(cardsMap)
+    .filter(c => !c.gone)
+    .sort((a, b) => (a.order || 999) - (b.order || 999));
+
+  list.forEach(cardData => {
+    const card = document.createElement('div');
+    card.className = 'glass-card p-5 border-t-4 border-t-[var(--red)] flex flex-col justify-between gap-4';
+
+    const content = document.createElement('div');
+    const h3 = document.createElement('h3');
+    h3.className = 'font-kufi font-bold text-lg text-[var(--ink)] mb-2';
+    h3.textContent = cardData.title;
+    const p = document.createElement('p');
+    p.className = 'text-sm text-[var(--muted)] whitespace-pre-wrap leading-relaxed';
+    p.textContent = cardData.text;
+    content.append(h3, p);
+    card.appendChild(content);
+
+    if (isOwner) {
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center gap-2 pt-2 border-t border-[var(--border)]';
+      const eb = document.createElement('button');
+      eb.type = 'button';
+      eb.className = 'px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-kufi cursor-pointer';
+      eb.textContent = 'دەستکاری';
+      eb.onclick = () => openCardEditor(cardData);
+      const dbBtn = document.createElement('button');
+      dbBtn.type = 'button';
+      dbBtn.className = 'px-3 py-1 rounded-lg bg-[var(--red)]/20 text-[var(--red)] hover:bg-[var(--red)]/30 text-xs font-kufi cursor-pointer';
+      dbBtn.textContent = 'سڕینەوە';
+      dbBtn.onclick = () => confirmModal(`دڵنیایت لە سڕینەوەی بەشی «${cardData.title}»؟`, () => saveSectionDoc({ ...cardData, gone: true }));
+      actions.append(eb, dbBtn);
+      card.appendChild(actions);
+    }
+    grid.appendChild(card);
+  });
+}
+
+function renderPosts() {
+  const grid = $('#posts-grid');
+  grid.innerHTML = '';
+
+  const tickerBar = $('#ticker-bar');
+  if (posts.length > 0) {
+    tickerBar.classList.remove('hidden');
+    $('#ticker-text').textContent = posts[0].title;
+  } else {
+    tickerBar.classList.add('hidden');
+  }
+
+  const pill = $('#active-filter-pill');
+  if (activeFilter) {
+    const catName = menu.cats.find(c => c.id === activeFilter)?.name || activeFilter;
+    $('#active-filter-name').textContent = catName;
+    pill.classList.remove('hidden');
+    pill.classList.add('inline-flex');
+  } else {
+    pill.classList.add('hidden');
+    pill.classList.remove('inline-flex');
+  }
+
+  const term = ($('#search-input').value || '').trim().toLowerCase();
+  const filtered = posts.filter(p => {
+    const matchCat = !activeFilter || p.cat === activeFilter;
+    const matchText = !term || `${p.title} ${p.body}`.toLowerCase().includes(term);
+    return matchCat && matchText;
+  });
+
+  if (!filtered.length) {
+    const empty = document.createElement('div');
+    empty.className = 'md:col-span-2 lg:col-span-3 glass-card p-8 text-center text-[var(--muted)]';
+    empty.textContent = term ? 'هیچ ئەنجامێک نەدۆزرایەوە.' : 'هێشتا هیچ بابەتێک بڵاو نەکراوەتەوە.';
+    grid.appendChild(empty);
+    renderGallery();
+    return;
+  }
+
+  filtered.forEach(p => {
+    const art = document.createElement('article');
+    art.className = 'glass-card overflow-hidden flex flex-col';
+
+    if (p.img) {
+      const imgWrap = document.createElement('div');
+      imgWrap.className = 'aspect-video overflow-hidden bg-black/30';
+      const img = document.createElement('img');
+      img.src = p.img;
+      img.alt = p.title;
+      img.loading = 'lazy';
+      img.className = 'w-full h-full object-cover hover:scale-105 transition duration-500 cursor-zoom-in';
+      img.onerror = () => { img.src = 'https://placehold.co/800x500/0d2b22/f7b718?text=Archive'; };
+      img.onclick = () => showLightbox(img.src, p.title);
+      imgWrap.appendChild(img);
+      art.appendChild(imgWrap);
+    }
+
+    const inner = document.createElement('div');
+    inner.className = 'p-5 flex-1 flex flex-col gap-3';
+
+    const meta = document.createElement('div');
+    meta.className = 'flex items-center justify-between gap-2 text-xs font-kufi';
+    const catName = menu.cats.find(c => c.id === p.cat)?.name || p.cat;
+    const catSpan = document.createElement('span');
+    catSpan.className = 'px-2.5 py-0.5 rounded-full bg-[var(--red)]/15 text-[var(--red)] border border-[var(--red)]/30';
+    catSpan.textContent = catName;
+    const dateSpan = document.createElement('span');
+    dateSpan.className = 'text-[var(--muted)]';
+    dateSpan.textContent = p.date || '';
+    meta.append(catSpan, dateSpan);
+
+    const h3 = document.createElement('h3');
+    h3.className = 'font-kufi font-bold text-lg text-[var(--ink)] leading-snug';
+    h3.textContent = p.title;
+
+    const excerpt = document.createElement('p');
+    excerpt.className = 'text-sm text-[var(--muted)] line-clamp-3 leading-relaxed';
+    excerpt.textContent = p.body;
+
+    const footer = document.createElement('div');
+    footer.className = 'mt-auto pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2';
+
+    const readBtn = document.createElement('button');
+    readBtn.type = 'button';
+    readBtn.className = 'text-xs sm:text-sm font-kufi font-bold text-[var(--gold)] hover:underline cursor-pointer';
+    readBtn.textContent = 'زیاتر بخوێنەوە ←';
+    readBtn.onclick = () => openModal(p.title, body => {
+      if (p.img) {
+        const im = document.createElement('img');
+        im.src = p.img;
+        im.alt = p.title;
+        im.className = 'w-full rounded-xl max-h-64 object-cover';
+        body.appendChild(im);
+      }
+      const m = document.createElement('div');
+      m.className = 'text-xs font-kufi text-[var(--muted)]';
+      m.textContent = `${catName} | ${p.date || ''}`;
+      const text = document.createElement('p');
+      text.className = 'whitespace-pre-wrap text-[var(--ink)] leading-loose';
+      text.textContent = p.body;
+      body.append(m, text);
+    });
+    footer.appendChild(readBtn);
+
+    if (isOwner) {
+      const ownerBtns = document.createElement('div');
+      ownerBtns.className = 'flex items-center gap-2';
+      const eb = document.createElement('button');
+      eb.type = 'button';
+      eb.className = 'px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-kufi cursor-pointer';
+      eb.textContent = 'دەستکاری';
+      eb.onclick = () => startEditPost(p);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'px-2.5 py-1 rounded-lg bg-[var(--red)]/20 text-[var(--red)] hover:bg-[var(--red)]/30 text-xs font-kufi cursor-pointer';
+      del.textContent = 'سڕینەوە';
+      del.onclick = () => confirmModal(`دڵنیایت لە سڕینەوەی «${p.title}»؟`, () => deletePostDoc(p.id));
+      ownerBtns.append(eb, del);
+      footer.appendChild(ownerBtns);
+    }
+
+    inner.append(meta, h3, excerpt, footer);
+    art.appendChild(inner);
+    grid.appendChild(art);
+  });
+
+  renderGallery();
+}
+
+function renderGallery() {
+  const sec = $('#gallery-section');
+  const grid = $('#gallery-grid');
+  grid.innerHTML = '';
+  const withImg = posts.filter(p => p.img);
+  if (!withImg.length) {
+    sec.classList.add('hidden');
+    return;
+  }
+  sec.classList.remove('hidden');
+  withImg.forEach(p => {
+    const img = document.createElement('img');
+    img.src = p.img;
+    img.alt = p.title;
+    img.loading = 'lazy';
+    img.className = 'w-full aspect-square object-cover rounded-xl border border-[var(--border)] hover:scale-105 transition cursor-zoom-in';
+    img.onerror = () => { img.src = 'https://placehold.co/400x400/0d2b22/f7b718?text=Image'; };
+    img.onclick = () => showLightbox(img.src, p.title);
+    grid.appendChild(img);
+  });
+}
+
+function renderTimeline() {
+  const listEl = $('#timeline-list');
+  listEl.innerHTML = '';
+  const items = Object.values(timelineMap)
+    .filter(x => !x.gone)
+    .sort((a, b) => parseYearNum(a.year) - parseYearNum(b.year));
+
+  items.forEach(item => {
+    const li = document.createElement('li');
+    li.className = 'timeline-node glass-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5';
+
+    const year = document.createElement('div');
+    year.className = 'font-kufi font-extrabold text-[var(--gold)] text-base sm:text-lg shrink-0 sm:w-28';
+    year.textContent = item.year;
+
+    const text = document.createElement('div');
+    text.className = 'flex-1 text-sm sm:text-base text-[var(--ink)] leading-relaxed';
+    text.textContent = item.text;
+
+    li.append(year, text);
+
+    if (isOwner) {
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center gap-2 shrink-0';
+      const eb = document.createElement('button');
+      eb.type = 'button';
+      eb.className = 'px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-kufi cursor-pointer';
+      eb.textContent = '✎';
+      eb.onclick = () => openTimelineEditor(item);
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'px-3 py-1 rounded-lg bg-[var(--red)]/20 text-[var(--red)] hover:bg-[var(--red)]/30 text-xs font-kufi cursor-pointer';
+      del.textContent = 'سڕینەوە';
+      del.onclick = () => confirmModal(`دڵنیایت لە سڕینەوەی ڕووداوی ساڵی ${item.year}؟`, () => saveSectionDoc({ ...item, gone: true }));
+      actions.append(eb, del);
+      li.appendChild(actions);
+    }
+
+    listEl.appendChild(li);
+  });
+}
+
+function showLightbox(src, alt) {
+  $('#lightbox-img').src = src;
+  $('#lightbox-img').alt = alt || '';
+  $('#lightbox').classList.remove('hidden');
+}
+$('#lightbox').addEventListener('click', () => $('#lightbox').classList.add('hidden'));
+
+/* -----------------------------------------------------------
+   6. Owner Editing Modals & Actions
+----------------------------------------------------------- */
+function updateOwnerUI() {
+  const badge = $('#owner-badge');
+  const label = $('#auth-label');
+  const icon = $('#auth-icon');
+
+  if (isOwner) {
+    badge.classList.remove('hidden');
+    label.textContent = 'دەرچوونی خاوەن';
+    icon.textContent = '✓';
+    $('#publish-panel').classList.remove('hidden');
+    $('#add-card-btn').classList.remove('hidden');
+    $('#add-timeline-btn').classList.remove('hidden');
+  } else {
+    badge.classList.add('hidden');
+    label.textContent = 'دەروازەی خاوەن';
+    icon.textContent = '🔒';
+    $('#publish-panel').classList.add('hidden');
+    $('#add-card-btn').classList.add('hidden');
+    $('#add-timeline-btn').classList.add('hidden');
+    $('#menu-editor-panel').classList.add('hidden');
+  }
+
+  renderMenu();
+  renderCards();
+  renderPosts();
+  renderTimeline();
+}
+
+function openMenuEditor() {
+  if (!isOwner) return;
+  const panel = $('#menu-editor-panel');
+  panel.classList.remove('hidden');
+  panel.innerHTML = '';
+
+  const title = document.createElement('h3');
+  title.className = 'font-kufi font-bold text-lg text-[var(--gold)] mb-4';
+  title.textContent = 'دەستکاریی مێنۆی سەرەوە';
+  panel.appendChild(title);
+
+  const topRow = document.createElement('div');
+  topRow.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4';
+  const homeInput = document.createElement('input');
+  homeInput.value = menu.home || 'سەرەکی';
+  homeInput.placeholder = 'ناوی سەرەکی';
+  homeInput.className = 'px-3 py-2 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-sm';
+  const timeInput = document.createElement('input');
+  timeInput.value = menu.time || 'هێڵی مێژوو';
+  timeInput.placeholder = 'ناوی هێڵی مێژوو';
+  timeInput.className = 'px-3 py-2 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-sm';
+  topRow.append(homeInput, timeInput);
+  panel.appendChild(topRow);
+
+  const catList = document.createElement('div');
+  catList.className = 'space-y-2 mb-4';
+  const addCatRow = cat => {
+    const row = document.createElement('div');
+    row.className = 'flex items-center gap-2';
+    const inp = document.createElement('input');
+    inp.value = cat.name;
+    inp.dataset.id = cat.id;
+    inp.placeholder = 'ناوی بەش';
+    inp.className = 'flex-1 px-3 py-2 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-sm';
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.textContent = 'سڕینەوە';
+    del.className = 'px-3 py-2 rounded-xl bg-[var(--red)]/20 text-[var(--red)] text-xs font-kufi cursor-pointer';
+    del.onclick = () => row.remove();
+    row.append(inp, del);
+    catList.appendChild(row);
+  };
+  (menu.cats || []).forEach(addCatRow);
+  panel.appendChild(catList);
+
+  const btns = document.createElement('div');
+  btns.className = 'flex flex-wrap items-center gap-2';
+  const addBtn = document.createElement('button');
+  addBtn.type = 'button';
+  addBtn.textContent = '+ بەشی نوێ';
+  addBtn.className = 'px-4 py-2 rounded-xl bg-white/10 text-sm font-kufi cursor-pointer';
+  addBtn.onclick = () => addCatRow({ id: 'c' + Date.now(), name: '' });
+
+  const saveBtn = document.createElement('button');
+  saveBtn.type = 'button';
+  saveBtn.textContent = 'پاشەکەوتکردن';
+  saveBtn.className = 'px-5 py-2 rounded-xl bg-[var(--green)] text-white text-sm font-kufi font-bold cursor-pointer';
+  saveBtn.onclick = async () => {
+    const cats = [...catList.querySelectorAll('input')]
+      .map(i => ({ id: i.dataset.id, name: i.value.trim() }))
+      .filter(c => c.name);
+    const updated = {
+      id: 'menu',
+      home: homeInput.value.trim() || 'سەرەکی',
+      time: timeInput.value.trim() || 'هێڵی مێژوو',
+      cats
+    };
+    await saveSectionDoc(updated);
+    menu = updated;
+    panel.classList.add('hidden');
+    renderMenu();
+    toast('مێنۆ پاشەکەوت کرا ✓');
+  };
+
+  const cancelBtn = document.createElement('button');
+  cancelBtn.type = 'button';
+  cancelBtn.textContent = 'داخستن';
+  cancelBtn.className = 'px-4 py-2 rounded-xl bg-white/10 text-sm font-kufi cursor-pointer';
+  cancelBtn.onclick = () => panel.classList.add('hidden');
+
+  btns.append(addBtn, saveBtn, cancelBtn);
+  panel.appendChild(btns);
+  panel.scrollIntoView({ behavior: 'smooth' });
+}
+
+function openCardEditor(existing) {
+  if (!isOwner) return;
+  const isNew = !existing;
+  const item = existing || { id: 's' + Date.now(), title: '', text: '', order: Object.keys(cardsMap).length + 1 };
+  openModal(isNew ? 'زیادکردنی بەشی نوێ' : 'دەستکاریی بەش', body => {
+    const titleInp = document.createElement('input');
+    titleInp.value = item.title;
+    titleInp.placeholder = 'ناونیشانی بەش';
+    titleInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]';
+    const textInp = document.createElement('textarea');
+    textInp.rows = 4;
+    textInp.value = item.text;
+    textInp.placeholder = 'دەق';
+    textInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.textContent = 'پاشەکەوتکردن';
+    save.className = 'px-5 py-2.5 rounded-xl bg-[var(--green)] text-white font-kufi font-bold text-sm cursor-pointer';
+    save.onclick = async () => {
+      const t = titleInp.value.trim();
+      if (!t) return;
+      await saveSectionDoc({ ...item, title: t, text: textInp.value.trim() });
+      closeModal();
+      toast('بەش پاشەکەوت کرا ✓');
+    };
+    body.append(titleInp, textInp, save);
+  });
+}
+
+function openTimelineEditor(existing) {
+  if (!isOwner) return;
+  const isNew = !existing;
+  const item = existing || { id: 't' + Date.now(), year: '', text: '' };
+  openModal(isNew ? 'زیادکردنی ڕووداوی مێژوویی' : 'دەستکاریی هێڵی مێژوو', body => {
+    const yearInp = document.createElement('input');
+    yearInp.value = item.year;
+    yearInp.placeholder = 'ساڵ (بۆ نموونە: ١٩٤٦)';
+    yearInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]';
+    const textInp = document.createElement('textarea');
+    textInp.rows = 4;
+    textInp.value = item.text;
+    textInp.placeholder = 'دەقی ڕووداو…';
+    textInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]';
+    const save = document.createElement('button');
+    save.type = 'button';
+    save.textContent = 'پاشەکەوتکردن';
+    save.className = 'px-5 py-2.5 rounded-xl bg-[var(--green)] text-white font-kufi font-bold text-sm cursor-pointer';
+    save.onclick = async () => {
+      const y = yearInp.value.trim();
+      const t = textInp.value.trim();
+      if (!y || !t) return;
+      await saveSectionDoc({ ...item, year: y, text: t });
+      closeModal();
+      toast('ڕووداو پاشەکەوت کرا ✓');
+    };
+    body.append(yearInp, textInp, save);
+  });
+}
+
+function startEditPost(p) {
+  editingPostId = p.id;
+  $('#post-title').value = p.title || '';
+  $('#post-cat').value = p.cat || (menu.cats[0]?.id || 'history');
+  $('#post-img').value = p.img || '';
+  $('#post-body').value = p.body || '';
+  $('#post-submit-btn').textContent = 'نوێکردنەوەی بابەت';
+  $('#cancel-post-edit').classList.remove('hidden');
+  $('#publish-panel').scrollIntoView({ behavior: 'smooth' });
+}
+
+$('#cancel-post-edit').addEventListener('click', () => {
+  editingPostId = null;
+  $('#post-form').reset();
+  $('#post-submit-btn').textContent = 'بڵاوی بکەرەوە';
+  $('#cancel-post-edit').classList.add('hidden');
+});
+
+$('#post-form').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!isOwner) return;
+  const title = $('#post-title').value.trim();
+  const body = $('#post-body').value.trim();
+  if (!title || !body) return;
+
+  const existing = editingPostId ? posts.find(p => p.id === editingPostId) : null;
+  const id = editingPostId || 'p' + Date.now();
+  const payload = {
+    id,
+    title,
+    body,
+    img: $('#post-img').value.trim(),
+    cat: $('#post-cat').value,
+    ts: existing?.ts || Date.now(),
+    date: existing?.date || new Date().toISOString().slice(0, 10).replaceAll('-', '/')
+  };
+
+  $('#post-status').textContent = 'پاشەکەوت دەکرێت…';
+  try {
+    await savePostDoc(payload);
+    editingPostId = null;
+    $('#post-form').reset();
+    $('#post-submit-btn').textContent = 'بڵاوی بکەرەوە';
+    $('#cancel-post-edit').classList.add('hidden');
+    $('#post-status').textContent = 'بڵاو کرایەوە ✓';
+    toast('بابەت بڵاو کرایەوە ✓');
+    setTimeout(() => { $('#post-status').textContent = ''; }, 3000);
+  } catch (err) {
+    console.error(err);
+    $('#post-status').textContent = 'هەڵەیەک ڕوویدا.';
+  }
+});
+
+$('#add-card-btn').addEventListener('click', () => openCardEditor(null));
+$('#add-timeline-btn').addEventListener('click', () => openTimelineEditor(null));
+$('#search-input').addEventListener('input', renderPosts);
+$('#clear-filter-btn').addEventListener('click', () => {
+  activeFilter = '';
+  renderMenu();
+  renderPosts();
+});
+
+/* -----------------------------------------------------------
+   7. Firebase Setup & Owner-Only Authentication Lock
+----------------------------------------------------------- */
+const appId = typeof __app_id !== 'undefined' ? __app_id : 'peshmerga-archive-app';
+
+async function saveSectionDoc(data) {
+  if (!db || !currentUser || !isOwner) {
+    // Fallback local state update if Firebase isn't configured
+    if (data.id === 'menu') menu = data;
+    else if (data.id.startsWith('s')) cardsMap[data.id] = data;
+    else if (data.id.startsWith('t')) timelineMap[data.id] = data;
+    renderCards();
+    renderTimeline();
+    return;
+  }
+  await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'sections', data.id), data);
+}
+
+async function savePostDoc(data) {
+  if (!db || !currentUser || !isOwner) {
+    const idx = posts.findIndex(p => p.id === data.id);
+    if (idx >= 0) posts[idx] = data;
+    else posts.unshift(data);
+    renderPosts();
+    return;
+  }
+  await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', data.id), data);
+}
+
+async function deletePostDoc(id) {
+  if (!db || !currentUser || !isOwner) {
+    posts = posts.filter(p => p.id !== id);
+    renderPosts();
+    return;
+  }
+  await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', id));
+  toast('بابەت سڕدرایەوە ✓');
+}
+
+async function claimOrCheckOwner(user) {
+  if (!db || !user || user.isAnonymous) {
+    isOwner = false;
+    updateOwnerUI();
+    return;
+  }
+
+  // If OWNER_UID is explicitly configured, strictly match it
+  if (OWNER_UID !== "YOUR_UID_HERE") {
+    isOwner = user.uid === OWNER_UID;
+    if (!isOwner) {
+      toast('ئەم هەژمارە خاوەنی ماڵپەڕەکە نییە (تەنها بۆ خوێندنەوەیە).');
+    }
+    updateOwnerUI();
+    return;
+  }
+
+  // Fallback when OWNER_UID is still placeholder: lock to first claimed owner UID
+  try {
+    const ownerRef = doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'owner');
+    const snap = await getDoc(ownerRef);
+    if (!snap.exists()) {
+      await setDoc(ownerRef, { uid: user.uid, claimedAt: Date.now() });
+      ownerDocUid = user.uid;
+    } else {
+      ownerDocUid = snap.data().uid;
+    }
+    isOwner = user.uid === ownerDocUid;
+    if (!isOwner) {
+      toast('ئەم هەژمارە خاوەنی ماڵپەڕەکە نییە (تەنها بۆ خوێندنەوەیە).');
+    } else if (!snap.exists()) {
+      toast('دەسەڵاتی خاوەن بە تەواوی بۆ هەژمارەکەت قفڵ کرا ✓');
+    }
+  } catch (err) {
+    console.error('Owner check failed:', err);
+    isOwner = false;
+  }
+  updateOwnerUI();
+}
+
+function openOwnerAuthModal() {
+  if (isOwner && auth) {
+    confirmModal('دەتەوێت لە دەروازەی خاوەن بچیتە دەرەوە؟', async () => {
+      await signOut(auth);
+      await signInAnonymously(auth);
+      isOwner = false;
+      updateOwnerUI();
+      toast('دەرچوویت.');
+    });
+    return;
+  }
+
+  openModal('دەروازەی خاوەن', body => {
+    const note = document.createElement('p');
+    note.className = 'text-xs sm:text-sm text-[var(--muted)] leading-relaxed';
+    note.textContent = 'تەنها خاوەنی ماڵپەڕەکە (بە ئیمەیڵ و وشەی نهێنیی پێشوەختە دروستکراو) دەتوانێت بچێتە ژوورەوە و دەستکاریی ناوەڕۆک بکات.';
+    body.appendChild(note);
+
+    if (!auth) {
+      const warn = document.createElement('p');
+      warn.className = 'text-xs text-[var(--gold)] bg-[var(--gold)]/10 border border-[var(--gold)]/30 rounded-xl p-3';
+      warn.textContent = 'خزمەتگوزاریی Firebase لەم ژینگەیەدا چالاک نەکراوە. بۆ چوونەژوورەوەی ڕاستەقینە بەستەرەکان و OWNER_UID دابنێ.';
+      body.appendChild(warn);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'w-full py-2.5 rounded-xl bg-[var(--gold)] text-[#071310] font-kufi font-bold text-sm cursor-pointer';
+      btn.textContent = 'چوونەژوورەوەی ناوخۆیی (تاقیکردنەوە)';
+      btn.onclick = () => {
+        isOwner = true;
+        updateOwnerUI();
+        closeModal();
+        toast('دۆخی خاوەن چالاک کرا ✓');
+      };
+      body.appendChild(btn);
+      return;
+    }
+
+    const form = document.createElement('form');
+    form.className = 'space-y-3';
+
+    const emailLabel = document.createElement('label');
+    emailLabel.className = 'block text-xs font-kufi text-[var(--muted)]';
+    emailLabel.textContent = 'ئیمەیڵی خاوەن';
+
+    const emailInp = document.createElement('input');
+    emailInp.type = 'email';
+    emailInp.required = true;
+    emailInp.dir = 'ltr';
+    emailInp.autocomplete = 'email';
+    emailInp.placeholder = 'owner@example.com';
+    emailInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]';
+
+    const passLabel = document.createElement('label');
+    passLabel.className = 'block text-xs font-kufi text-[var(--muted)]';
+    passLabel.textContent = 'وشەی نهێنی';
+
+    const passInp = document.createElement('input');
+    passInp.type = 'password';
+    passInp.required = true;
+    passInp.dir = 'ltr';
+    passInp.autocomplete = 'current-password';
+    passInp.placeholder = '••••••••';
+    passInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]';
+
+    const errMsg = document.createElement('div');
+    errMsg.className = 'hidden text-xs font-kufi text-[var(--red)] bg-[var(--red)]/10 border border-[var(--red)]/30 rounded-xl p-2.5';
+
+    const loginBtn = document.createElement('button');
+    loginBtn.type = 'submit';
+    loginBtn.className = 'w-full py-2.5 rounded-xl bg-gradient-to-l from-[#2ecc71] to-[#1e8f4e] text-white font-kufi font-bold text-sm hover:brightness-110 transition cursor-pointer';
+    loginBtn.textContent = 'چوونەژوورەوە';
+
+    form.append(emailLabel, emailInp, passLabel, passInp, errMsg, loginBtn);
+    form.onsubmit = async e => {
+      e.preventDefault();
+      errMsg.classList.add('hidden');
+      loginBtn.disabled = true;
+      loginBtn.textContent = 'چاوەڕوانبە…';
+      try {
+        const res = await signInWithEmailAndPassword(auth, emailInp.value.trim(), passInp.value);
+        await claimOrCheckOwner(res.user);
+        closeModal();
+      } catch (err) {
+        errMsg.textContent = 'ئیمەیڵ یان وشەی نهێنی هەڵەیە.';
+        errMsg.classList.remove('hidden');
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.textContent = 'چوونەژوورەوە';
+      }
+    };
+    body.appendChild(form);
+  });
+}
+
+$('#owner-auth-btn').addEventListener('click', openOwnerAuthModal);
+
+async function initFirebase() {
+  const fallbackConfig = {
+    apiKey: "AIzaSyDSxAn7BXjmwZPbgIFstn7itwWCIP-8j1E",
+    authDomain: "peshmerga-ab1d1.firebaseapp.com",
+    projectId: "peshmerga-ab1d1",
+    storageBucket: "peshmerga-ab1d1.firebasestorage.app",
+    messagingSenderId: "981052817414"
+  };
+  const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : fallbackConfig;
+  if (!rawConfig) {
+    updateOwnerUI();
+    return;
+  }
+  try {
+    const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+    app = initializeApp(firebaseConfig);
+    db = getFirestore(app);
+    auth = getAuth(app);
+
+    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+      await signInWithCustomToken(auth, __initial_auth_token);
+    } else {
+      await signInAnonymously(auth);
+    }
+
+    onAuthStateChanged(auth, user => {
+      currentUser = user;
+      if (unsubSections) { unsubSections(); unsubSections = null; }
+      if (unsubPosts) { unsubPosts(); unsubPosts = null; }
+      if (!user) {
+        isOwner = false;
+        updateOwnerUI();
+        return;
+      }
+      claimOrCheckOwner(user);
+
+      // Listen to sections (menu, cards, timeline)
+      unsubSections = onSnapshot(
+        collection(db, 'artifacts', appId, 'public', 'data', 'sections'),
+        snapshot => {
+          snapshot.docs.forEach(d => {
+            const x = d.data();
+            if (x.id === 'menu') menu = x;
+            else if (x.id && x.id.startsWith('s')) cardsMap[x.id] = x;
+            else if (x.id && x.id.startsWith('t')) timelineMap[x.id] = x;
+          });
+          renderMenu();
+          renderCards();
+          renderTimeline();
+        },
+        err => {
+          if (err?.code === 'permission-denied') {
+            // Fall back silently to local seed data when Firestore rules block reads
+            renderMenu();
+            renderCards();
+            renderTimeline();
+            return;
+          }
+          console.error('Sections snapshot error:', err);
+        }
+      );
+
+      // Listen to posts
+      unsubPosts = onSnapshot(
+        collection(db, 'artifacts', appId, 'public', 'data', 'posts'),
+        snapshot => {
+          if (!snapshot.empty) {
+            posts = snapshot.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          }
+          renderPosts();
+        },
+        err => {
+          if (err?.code === 'permission-denied') {
+            // Fall back silently to local seed posts when Firestore rules block reads
+            renderPosts();
+            return;
+          }
+          console.error('Posts snapshot error:', err);
+        }
+      );
+    });
+  } catch (err) {
+    console.error('Firebase init error:', err);
+    updateOwnerUI();
+  }
+}
+
+/* -----------------------------------------------------------
+   8. UI Utilities: Theme, Font Size, Parallax, Reveal
+----------------------------------------------------------- */
+let baseFontSize = 16;
+$('#btn-theme').addEventListener('click', () => {
+  const root = document.documentElement;
+  const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+  root.setAttribute('data-theme', next);
+  $('#btn-theme').textContent = next === 'light' ? '☀' : '☾';
+});
+$('#btn-font-inc').addEventListener('click', () => {
+  baseFontSize = Math.min(21, baseFontSize + 1.5);
+  document.documentElement.style.fontSize = baseFontSize + 'px';
+});
+$('#btn-font-dec').addEventListener('click', () => {
+  baseFontSize = Math.max(13, baseFontSize - 1.5);
+  document.documentElement.style.fontSize = baseFontSize + 'px';
+});
+$('#btn-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  $('#btn-top').classList.toggle('hidden', y < 380);
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  $('#scroll-prog').style.transform = `scaleX(${y / maxScroll})`;
+
+  if (y < 700) {
+    $('#m-back').style.transform = `translateY(${y * 0.14}px)`;
+    $('#m-mid').style.transform = `translateY(${y * 0.07}px)`;
+  }
+}, { passive: true });
+
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Initial render + Firebase boot
+updateOwnerUI();
+initFirebase();
+</script>
+</body>
+</html>
