@@ -322,34 +322,46 @@ tailwind.config = {
 <!-- Main Content -->
 <main class="max-w-6xl mx-auto px-4 w-full flex-1 space-y-16 sm:space-y-24 pb-20">
 
+  <!-- Dedicated Page Header (for category & timeline pages) -->
+  <section id="page-header" class="hidden pt-8">
+    <div class="glass rounded-2xl p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4 border border-[var(--border-strong)]">
+      <div>
+        <div class="text-xs font-kufi text-[var(--gold)] mb-1">پەڕەی تایبەت</div>
+        <h1 id="page-header-title" class="font-kufi font-extrabold text-2xl sm:text-4xl text-[var(--ink)]"></h1>
+      </div>
+      <button id="back-home-btn" type="button" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 font-kufi text-xs sm:text-sm text-[var(--ink)] transition cursor-pointer">
+        ← گەڕانەوە بۆ سەرەکی
+      </button>
+    </div>
+  </section>
+
   <!-- Owner Edit Notice / Menu Editor Drawer -->
   <div id="menu-editor-panel" class="hidden glass rounded-2xl p-5 sm:p-6 border border-[var(--gold)]/40"></div>
 
   <!-- Nowruz Countdown & Key Stats -->
-  <section class="reveal space-y-6 -mt-8 relative z-20">
-    <div class="glass rounded-2xl p-5 sm:p-7">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-        <div class="text-center md:text-start">
-          <div class="text-xs font-kufi text-[var(--gold)] uppercase tracking-wider mb-1">ژماردنی پێچەوانە</div>
-          <h2 id="nowruz-title" class="font-kufi font-bold text-xl sm:text-2xl text-[var(--ink)]">ماوە بۆ نەورۆز</h2>
+  <section id="home-widgets" class="reveal space-y-6 -mt-8 relative z-20">
+    <div class="glass rounded-2xl p-5 sm:p-7 border border-[var(--border-strong)] flex flex-col md:flex-row items-center justify-between gap-6">
+      <div class="text-center md:text-start">
+        <div class="text-xs font-kufi text-[var(--gold)] mb-1">بەرەو ساڵی نوێی کوردی</div>
+        <h2 id="nowruz-title" class="font-kufi font-extrabold text-2xl sm:text-3xl text-[var(--ink)]">بەرەو نەورۆز</h2>
+        <p class="text-xs sm:text-sm text-[var(--muted)] mt-1">٢١ی ئازار — سەری ساڵی کوردی</p>
+      </div>
+      <div class="grid grid-cols-4 gap-2 sm:gap-3 w-full md:w-auto">
+        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+          <div id="cd-days" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--green)]">٠</div>
+          <div class="text-[11px] sm:text-xs text-[var(--muted)]">ڕۆژ</div>
         </div>
-        <div id="countdown-grid" class="grid grid-cols-4 gap-2 sm:gap-4 w-full md:w-auto">
-          <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
-            <div id="cd-days" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--gold)]">٠</div>
-            <div class="text-[11px] sm:text-xs text-[var(--muted)]">ڕۆژ</div>
-          </div>
-          <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
-            <div id="cd-hours" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--gold)]">٠</div>
-            <div class="text-[11px] sm:text-xs text-[var(--muted)]">کاتژمێر</div>
-          </div>
-          <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
-            <div id="cd-mins" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--gold)]">٠</div>
-            <div class="text-[11px] sm:text-xs text-[var(--muted)]">خولەک</div>
-          </div>
-          <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
-            <div id="cd-secs" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--red)]">٠</div>
-            <div class="text-[11px] sm:text-xs text-[var(--muted)]">چرکە</div>
-          </div>
+        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+          <div id="cd-hours" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--ink)]">٠</div>
+          <div class="text-[11px] sm:text-xs text-[var(--muted)]">کاتژمێر</div>
+        </div>
+        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+          <div id="cd-mins" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--gold)]">٠</div>
+          <div class="text-[11px] sm:text-xs text-[var(--muted)]">خولەک</div>
+        </div>
+        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+          <div id="cd-secs" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--red)]">٠</div>
+          <div class="text-[11px] sm:text-xs text-[var(--muted)]">چرکە</div>
         </div>
       </div>
     </div>
@@ -359,7 +371,7 @@ tailwind.config = {
   </section>
 
   <!-- Upcoming Kurdish Anniversaries -->
-  <section class="reveal">
+  <section id="anniversaries-section" class="reveal">
     <div class="flex items-center justify-between gap-4 mb-6">
       <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">یادە نزیکەکان</h2>
       <span class="text-xs text-[var(--muted)] font-kufi">٣ یادی داهاتوو</span>
@@ -371,9 +383,14 @@ tailwind.config = {
   <section id="sections" class="reveal">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
       <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">بەشەکان</h2>
-      <button id="add-card-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--green)] hover:brightness-110 text-white font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
-        + بەشی نوێ
-      </button>
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="manage-cats-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--gold)] text-[#071310] hover:brightness-110 font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
+          بەڕێوەبردنی بەشەکان
+        </button>
+        <button id="add-card-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--green)] hover:brightness-110 text-white font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
+          + بەشی نوێ
+        </button>
+      </div>
     </div>
     <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
   </section>
@@ -388,7 +405,7 @@ tailwind.config = {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="md:col-span-2">
           <label class="block text-xs font-kufi text-[var(--muted)] mb-1">ناونیشان</label>
-          <input id="post-title" type="text" required placeholder="ناونیشانی بابەت…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
+          <input id="post-title" type="text" required maxlength="200" placeholder="ناونیشانی بابەت…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
         </div>
         <div>
           <label class="block text-xs font-kufi text-[var(--muted)] mb-1">بەش</label>
@@ -396,12 +413,12 @@ tailwind.config = {
         </div>
       </div>
       <div>
-        <label class="block text-xs font-kufi text-[var(--muted)] mb-1">بەستەری وێنە (ئارەزوومەندانە)</label>
-        <input id="post-img" type="url" placeholder="https://..." dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
+        <label class="block text-xs font-kufi text-[var(--muted)] mb-1">بەستەری وێنە (تەنها https:// — ئارەزوومەندانە)</label>
+        <input id="post-img" type="url" maxlength="500" placeholder="https://..." dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
       </div>
       <div>
         <label class="block text-xs font-kufi text-[var(--muted)] mb-1">دەقی بابەت</label>
-        <textarea id="post-body" rows="5" required placeholder="ناوەڕۆکی بابەت لێرە بنووسە…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]"></textarea>
+        <textarea id="post-body" rows="5" required maxlength="10000" placeholder="ناوەڕۆکی بابەت لێرە بنووسە…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]"></textarea>
       </div>
       <div class="flex flex-wrap items-center gap-3">
         <button id="post-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-[#2ecc71] to-[#1e8f4e] text-white font-kufi font-bold text-sm hover:brightness-110 transition cursor-pointer">
@@ -419,13 +436,16 @@ tailwind.config = {
         <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">بابەتەکان</h2>
         <span id="active-filter-pill" class="hidden px-3 py-1 rounded-full bg-[var(--red)]/15 text-[var(--red)] border border-[var(--red)]/30 text-xs font-kufi items-center gap-1.5">
           <span id="active-filter-name"></span>
-          <button id="clear-filter-btn" type="button" class="hover:text-[var(--ink)] cursor-pointer">✕</button>
+          <button id="clear-filter-btn" type="button" title="پاککردنەوەی فلتەر" class="hover:text-white cursor-pointer">✕</button>
         </span>
       </div>
-      <div class="relative w-full md:w-80">
-        <input id="search-input" type="search" placeholder="گەڕان لە بابەتەکان…" class="w-full px-4 py-2.5 rounded-full bg-[var(--bg-solid)] border border-[var(--border)] text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
+      <div class="relative w-full md:w-96 flex items-center gap-2">
+        <input id="search-input" type="search" maxlength="120" placeholder="گەڕان لە ناونیشان، دەق، یان بەش…" class="w-full px-4 py-2.5 rounded-full bg-[var(--bg-solid)] border border-[var(--border)] text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
+        <button id="search-submit-btn" type="button" class="shrink-0 px-4 py-2.5 rounded-full bg-[var(--gold)] text-[#071310] font-kufi text-xs font-bold hover:brightness-110 transition cursor-pointer">گەڕان</button>
+        <button id="search-clear-btn" type="button" title="پاککردنەوە" class="hidden shrink-0 px-3 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-kufi cursor-pointer">✕</button>
       </div>
     </div>
+    <div id="search-meta" class="text-xs font-kufi text-[var(--muted)] mb-4"></div>
 
     <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </section>
@@ -619,6 +639,7 @@ let cardsMap = Object.fromEntries(DEFAULT_CARDS.map(c => [c.id, c]));
 let timelineMap = Object.fromEntries(DEFAULT_TIMELINE.map(t => [t.id, t]));
 let posts = [...SEED_POSTS];
 let activeFilter = '';
+let activePage = 'home'; // 'home' | 'history' | 'peshmerga' | 'anfal' | 'docs' | 'news' | 'time'
 let editingPostId = null;
 
 const $ = s => document.querySelector(s);
@@ -679,12 +700,19 @@ function confirmModal(message, onConfirm) {
 function updateCountdown() {
   const now = new Date();
   let target = new Date(now.getFullYear(), 2, 21);
+  const titleEl = $('#nowruz-title');
+  const daysEl = $('#cd-days');
+  const hoursEl = $('#cd-hours');
+  const minsEl = $('#cd-mins');
+  const secsEl = $('#cd-secs');
+  if (!daysEl || !hoursEl || !minsEl || !secsEl) return;
+
   if (now.getMonth() === 2 && now.getDate() === 21) {
-    $('#nowruz-title').textContent = 'نەورۆزتان پیرۆز بێت!';
-    $('#cd-days').textContent = '٠';
-    $('#cd-hours').textContent = '٠';
-    $('#cd-mins').textContent = '٠';
-    $('#cd-secs').textContent = '٠';
+    if (titleEl) titleEl.textContent = 'نەورۆزتان پیرۆز بێت!';
+    daysEl.textContent = '٠';
+    hoursEl.textContent = '٠';
+    minsEl.textContent = '٠';
+    secsEl.textContent = '٠';
     return;
   }
   if (target < now) target.setFullYear(target.getFullYear() + 1);
@@ -692,10 +720,10 @@ function updateCountdown() {
   const d = Math.floor(s / 86400); s %= 86400;
   const h = Math.floor(s / 3600); s %= 3600;
   const m = Math.floor(s / 60); s %= 60;
-  $('#cd-days').textContent = arNum(d);
-  $('#cd-hours').textContent = arNum(h);
-  $('#cd-mins').textContent = arNum(m);
-  $('#cd-secs').textContent = arNum(s);
+  daysEl.textContent = arNum(d);
+  hoursEl.textContent = arNum(h);
+  minsEl.textContent = arNum(m);
+  secsEl.textContent = arNum(s);
 }
 updateCountdown();
 setInterval(updateCountdown, 1000);
@@ -769,31 +797,50 @@ function renderMenu() {
   const nav = $('#nav-links');
   nav.innerHTML = '';
 
-  const makeBtn = (label, filterId) => {
+  const setPage = (pageKey, filterId = '') => {
+    activePage = pageKey;
+    activeFilter = filterId;
+    if (window.location.hash !== `#page=${encodeURIComponent(pageKey)}`) {
+      history.replaceState(null, '', `#page=${encodeURIComponent(pageKey)}`);
+    }
+    applyPageVisibility();
+    renderMenu();
+    renderPosts();
+    const targetId = pageKey === 'time' ? '#time' : (pageKey === 'home' ? '#top' : '#page-header');
+    $(targetId)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const makePageBtn = (label, pageKey, filterId = '') => {
     const b = document.createElement('button');
     b.type = 'button';
     b.textContent = label;
-    const isActive = activeFilter === filterId;
+    const isActive = activePage === pageKey;
     b.className = `px-3 py-1.5 rounded-lg text-xs sm:text-sm font-kufi whitespace-nowrap transition cursor-pointer ${
       isActive ? 'bg-[var(--red)] text-white' : 'text-[var(--ink)] hover:bg-white/10'
     }`;
-    b.onclick = () => {
-      activeFilter = filterId;
-      renderMenu();
-      renderPosts();
-      $('#posts').scrollIntoView({ behavior: 'smooth' });
-    };
+    b.onclick = () => setPage(pageKey, filterId);
     return b;
   };
 
-  nav.appendChild(makeBtn(menu.home || 'سەرەکی', ''));
-  (menu.cats || []).forEach(cat => nav.appendChild(makeBtn(cat.name, cat.id)));
+  nav.appendChild(makePageBtn(menu.home || 'سەرەکی', 'home', ''));
 
-  const tLink = document.createElement('a');
-  tLink.href = '#time';
-  tLink.textContent = menu.time || 'هێڵی مێژوو';
-  tLink.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-kufi whitespace-nowrap text-[var(--gold)] hover:bg-white/10 transition';
-  nav.appendChild(tLink);
+  const orderedPages = [
+    { id: 'history', label: 'مێژوو' },
+    { id: 'peshmerga', label: 'پێشمەرگە' },
+    { id: 'anfal', label: 'ئەنفال و جینۆساید' },
+    { id: 'docs', label: 'بەڵگەنامە' },
+    { id: 'news', label: 'هەواڵ' }
+  ];
+  const menuCats = menu.cats || [];
+  orderedPages.forEach(p => {
+    const match = menuCats.find(c => c.id === p.id);
+    nav.appendChild(makePageBtn(match?.name || p.label, p.id, match?.id || p.id));
+  });
+  menuCats.filter(c => !orderedPages.some(p => p.id === c.id)).forEach(c => {
+    nav.appendChild(makePageBtn(c.name, c.id, c.id));
+  });
+
+  nav.appendChild(makePageBtn(menu.time || 'هێڵی مێژوو', 'time', ''));
 
   if (isOwner) {
     const editBtn = document.createElement('button');
@@ -805,6 +852,7 @@ function renderMenu() {
   }
 
   $('#timeline-heading').textContent = menu.time || 'هێڵی مێژوو';
+  applyPageVisibility();
 
   // Sync post category select
   const sel = $('#post-cat');
@@ -819,746 +867,220 @@ function renderMenu() {
   if (prev) sel.value = prev;
 }
 
-function renderCards() {
-  const grid = $('#cards-grid');
-  grid.innerHTML = '';
-  const list = Object.values(cardsMap)
-    .filter(c => !c.gone)
-    .sort((a, b) => (a.order || 999) - (b.order || 999));
+function applyPageVisibility() {
+  const isHome = activePage === 'home';
+  const isTimePage = activePage === 'time';
+  const isCategoryPage = !isHome && !isTimePage;
 
-  list.forEach(cardData => {
-    const card = document.createElement('div');
-    card.className = 'glass-card p-5 border-t-4 border-t-[var(--red)] flex flex-col justify-between gap-4';
+  // Hide home-only sections when viewing a dedicated category or timeline page
+  $('#top')?.classList.toggle('hidden', !isHome);
+  $('#home-widgets')?.classList.toggle('hidden', !isHome);
+  $('#anniversaries-section')?.classList.toggle('hidden', !isHome);
+  $('#sections')?.classList.toggle('hidden', !isHome);
+  $('#gallery-section')?.classList.toggle('hidden', isCategoryPage || (isTimePage && posts.every(p => !p.img)));
 
-    const content = document.createElement('div');
-    const h3 = document.createElement('h3');
-    h3.className = 'font-kufi font-bold text-lg text-[var(--ink)] mb-2';
-    h3.textContent = cardData.title;
-    const p = document.createElement('p');
-    p.className = 'text-sm text-[var(--muted)] whitespace-pre-wrap leading-relaxed';
-    p.textContent = cardData.text;
-    content.append(h3, p);
-    card.appendChild(content);
+  // Show only the selected page's primary content
+  $('#posts')?.classList.toggle('hidden', isTimePage);
+  $('#time')?.classList.toggle('hidden', !isTimePage);
 
-    if (isOwner) {
-      const actions = document.createElement('div');
-      actions.className = 'flex items-center gap-2 pt-2 border-t border-[var(--border)]';
-      const eb = document.createElement('button');
-      eb.type = 'button';
-      eb.className = 'px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-kufi cursor-pointer';
-      eb.textContent = 'دەستکاری';
-      eb.onclick = () => openCardEditor(cardData);
-      const dbBtn = document.createElement('button');
-      dbBtn.type = 'button';
-      dbBtn.className = 'px-3 py-1 rounded-lg bg-[var(--red)]/20 text-[var(--red)] hover:bg-[var(--red)]/30 text-xs font-kufi cursor-pointer';
-      dbBtn.textContent = 'سڕینەوە';
-      dbBtn.onclick = () => confirmModal(`دڵنیایت لە سڕینەوەی بەشی «${cardData.title}»؟`, () => saveSectionDoc({ ...cardData, gone: true }));
-      actions.append(eb, dbBtn);
-      card.appendChild(actions);
-    }
-    grid.appendChild(card);
-  });
+  // Page header banner for category/timeline pages
+  const pageHeader = $('#page-header');
+  if (pageHeader) {
+    pageHeader.classList.toggle('hidden', isHome);
+    const catObj = (menu.cats || []).find(c => c.id === activePage);
+    const title = isTimePage
+      ? (menu.time || 'هێڵی مێژوو')
+      : (catObj?.name || activePage);
+    $('#page-header-title').textContent = title;
+  }
+}
+
+function updateOwnerUI() {
+  const badge = $('#owner-badge');
+  const authLabel = $('#auth-label');
+  const authIcon = $('#auth-icon');
+
+  if (badge) badge.classList.toggle('hidden', !isOwner);
+  if (authLabel) authLabel.textContent = isOwner ? 'چوونەدەرەوە' : 'دەروازەی خاوەن';
+  if (authIcon) authIcon.textContent = isOwner ? '🔓' : '🔒';
+
+  $('#manage-cats-btn')?.classList.toggle('hidden', !isOwner);
+  $('#add-card-btn')?.classList.toggle('hidden', !isOwner);
+  $('#add-timeline-btn')?.classList.toggle('hidden', !isOwner);
+  $('#publish-panel')?.classList.toggle('hidden', !isOwner);
+
+  if (!isOwner) {
+    $('#menu-editor-panel')?.classList.add('hidden');
+  }
 }
 
 function renderPosts() {
   const grid = $('#posts-grid');
-  grid.innerHTML = '';
+  if (!grid) return;
+  const query = ($('#search-input')?.value || '').trim().toLowerCase();
+  const catMap = Object.fromEntries((menu.cats || []).map(c => [c.id, c.name]));
 
-  const tickerBar = $('#ticker-bar');
-  if (posts.length > 0) {
-    tickerBar.classList.remove('hidden');
-    $('#ticker-text').textContent = posts[0].title;
-  } else {
-    tickerBar.classList.add('hidden');
-  }
-
-  const pill = $('#active-filter-pill');
-  if (activeFilter) {
-    const catName = menu.cats.find(c => c.id === activeFilter)?.name || activeFilter;
-    $('#active-filter-name').textContent = catName;
-    pill.classList.remove('hidden');
-    pill.classList.add('inline-flex');
-  } else {
-    pill.classList.add('hidden');
-    pill.classList.remove('inline-flex');
-  }
-
-  const term = ($('#search-input').value || '').trim().toLowerCase();
   const filtered = posts.filter(p => {
-    const matchCat = !activeFilter || p.cat === activeFilter;
-    const matchText = !term || `${p.title} ${p.body}`.toLowerCase().includes(term);
-    return matchCat && matchText;
+    const matchesPage = (activePage === 'home' || activePage === 'time') ? true : p.cat === activePage;
+    const matchesFilter = activeFilter ? p.cat === activeFilter : true;
+    const matchesQuery = !query
+      || (p.title || '').toLowerCase().includes(query)
+      || (p.body || '').toLowerCase().includes(query)
+      || (catMap[p.cat] || '').toLowerCase().includes(query);
+    return matchesPage && matchesFilter && matchesQuery;
   });
 
+  const meta = $('#search-meta');
+  if (meta) {
+    meta.textContent = query
+      ? `ئەنجامی گەڕان: ${arNum(filtered.length)} بابەت`
+      : `کۆی بابەتەکان: ${arNum(filtered.length)}`;
+  }
+
+  grid.innerHTML = '';
   if (!filtered.length) {
     const empty = document.createElement('div');
-    empty.className = 'md:col-span-2 lg:col-span-3 glass-card p-8 text-center text-[var(--muted)]';
-    empty.textContent = term ? 'هیچ ئەنجامێک نەدۆزرایەوە.' : 'هێشتا هیچ بابەتێک بڵاو نەکراوەتەوە.';
+    empty.className = 'glass-card p-6 text-center text-[var(--muted)] font-kufi col-span-full';
+    empty.textContent = 'هیچ بابەتێک نەدۆزرایەوە.';
     grid.appendChild(empty);
-    renderGallery();
     return;
   }
 
   filtered.forEach(p => {
-    const art = document.createElement('article');
-    art.className = 'glass-card overflow-hidden flex flex-col';
-
-    if (p.img) {
-      const imgWrap = document.createElement('div');
-      imgWrap.className = 'aspect-video overflow-hidden bg-black/30';
+    const card = document.createElement('article');
+    card.className = 'glass-card overflow-hidden flex flex-col';
+    if (p.img && String(p.img).startsWith('https://')) {
       const img = document.createElement('img');
       img.src = p.img;
-      img.alt = p.title;
-      img.loading = 'lazy';
-      img.className = 'w-full h-full object-cover hover:scale-105 transition duration-500 cursor-zoom-in';
-      img.onerror = () => { img.src = 'https://placehold.co/800x500/0d2b22/f7b718?text=Archive'; };
-      img.onclick = () => showLightbox(img.src, p.title);
-      imgWrap.appendChild(img);
-      art.appendChild(imgWrap);
-    }
-
-    const inner = document.createElement('div');
-    inner.className = 'p-5 flex-1 flex flex-col gap-3';
-
-    const meta = document.createElement('div');
-    meta.className = 'flex items-center justify-between gap-2 text-xs font-kufi';
-    const catName = menu.cats.find(c => c.id === p.cat)?.name || p.cat;
-    const catSpan = document.createElement('span');
-    catSpan.className = 'px-2.5 py-0.5 rounded-full bg-[var(--red)]/15 text-[var(--red)] border border-[var(--red)]/30';
-    catSpan.textContent = catName;
-    const dateSpan = document.createElement('span');
-    dateSpan.className = 'text-[var(--muted)]';
-    dateSpan.textContent = p.date || '';
-    meta.append(catSpan, dateSpan);
-
-    const h3 = document.createElement('h3');
-    h3.className = 'font-kufi font-bold text-lg text-[var(--ink)] leading-snug';
-    h3.textContent = p.title;
-
-    const excerpt = document.createElement('p');
-    excerpt.className = 'text-sm text-[var(--muted)] line-clamp-3 leading-relaxed';
-    excerpt.textContent = p.body;
-
-    const footer = document.createElement('div');
-    footer.className = 'mt-auto pt-3 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2';
-
-    const readBtn = document.createElement('button');
-    readBtn.type = 'button';
-    readBtn.className = 'text-xs sm:text-sm font-kufi font-bold text-[var(--gold)] hover:underline cursor-pointer';
-    readBtn.textContent = 'زیاتر بخوێنەوە ←';
-    readBtn.onclick = () => openModal(p.title, body => {
-      if (p.img) {
-        const im = document.createElement('img');
-        im.src = p.img;
-        im.alt = p.title;
-        im.className = 'w-full rounded-xl max-h-64 object-cover';
-        body.appendChild(im);
-      }
-      const m = document.createElement('div');
-      m.className = 'text-xs font-kufi text-[var(--muted)]';
-      m.textContent = `${catName} | ${p.date || ''}`;
-      const text = document.createElement('p');
-      text.className = 'whitespace-pre-wrap text-[var(--ink)] leading-loose';
-      text.textContent = p.body;
-      body.append(m, text);
-    });
-    footer.appendChild(readBtn);
-
-    if (isOwner) {
-      const ownerBtns = document.createElement('div');
-      ownerBtns.className = 'flex items-center gap-2';
-      const eb = document.createElement('button');
-      eb.type = 'button';
-      eb.className = 'px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-kufi cursor-pointer';
-      eb.textContent = 'دەستکاری';
-      eb.onclick = () => startEditPost(p);
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'px-2.5 py-1 rounded-lg bg-[var(--red)]/20 text-[var(--red)] hover:bg-[var(--red)]/30 text-xs font-kufi cursor-pointer';
-      del.textContent = 'سڕینەوە';
-      del.onclick = () => confirmModal(`دڵنیایت لە سڕینەوەی «${p.title}»؟`, () => deletePostDoc(p.id));
-      ownerBtns.append(eb, del);
-      footer.appendChild(ownerBtns);
-    }
-
-    inner.append(meta, h3, excerpt, footer);
-    art.appendChild(inner);
-    grid.appendChild(art);
-  });
-
-  renderGallery();
-}
-
-function renderGallery() {
-  const sec = $('#gallery-section');
-  const grid = $('#gallery-grid');
-  grid.innerHTML = '';
-  const withImg = posts.filter(p => p.img);
-  if (!withImg.length) {
-    sec.classList.add('hidden');
-    return;
-  }
-  sec.classList.remove('hidden');
-  withImg.forEach(p => {
-    const img = document.createElement('img');
-    img.src = p.img;
-    img.alt = p.title;
-    img.loading = 'lazy';
-    img.className = 'w-full aspect-square object-cover rounded-xl border border-[var(--border)] hover:scale-105 transition cursor-zoom-in';
-    img.onerror = () => { img.src = 'https://placehold.co/400x400/0d2b22/f7b718?text=Image'; };
-    img.onclick = () => showLightbox(img.src, p.title);
-    grid.appendChild(img);
-  });
-}
-
-function renderTimeline() {
-  const listEl = $('#timeline-list');
-  listEl.innerHTML = '';
-  const items = Object.values(timelineMap)
-    .filter(x => !x.gone)
-    .sort((a, b) => parseYearNum(a.year) - parseYearNum(b.year));
-
-  items.forEach(item => {
-    const li = document.createElement('li');
-    li.className = 'timeline-node glass-card p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5';
-
-    const year = document.createElement('div');
-    year.className = 'font-kufi font-extrabold text-[var(--gold)] text-base sm:text-lg shrink-0 sm:w-28';
-    year.textContent = item.year;
-
-    const text = document.createElement('div');
-    text.className = 'flex-1 text-sm sm:text-base text-[var(--ink)] leading-relaxed';
-    text.textContent = item.text;
-
-    li.append(year, text);
-
-    if (isOwner) {
-      const actions = document.createElement('div');
-      actions.className = 'flex items-center gap-2 shrink-0';
-      const eb = document.createElement('button');
-      eb.type = 'button';
-      eb.className = 'px-3 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-kufi cursor-pointer';
-      eb.textContent = '✎';
-      eb.onclick = () => openTimelineEditor(item);
-      const del = document.createElement('button');
-      del.type = 'button';
-      del.className = 'px-3 py-1 rounded-lg bg-[var(--red)]/20 text-[var(--red)] hover:bg-[var(--red)]/30 text-xs font-kufi cursor-pointer';
-      del.textContent = 'سڕینەوە';
-      del.onclick = () => confirmModal(`دڵنیایت لە سڕینەوەی ڕووداوی ساڵی ${item.year}؟`, () => saveSectionDoc({ ...item, gone: true }));
-      actions.append(eb, del);
-      li.appendChild(actions);
-    }
-
-    listEl.appendChild(li);
-  });
-}
-
-function showLightbox(src, alt) {
-  $('#lightbox-img').src = src;
-  $('#lightbox-img').alt = alt || '';
-  $('#lightbox').classList.remove('hidden');
-}
-$('#lightbox').addEventListener('click', () => $('#lightbox').classList.add('hidden'));
-
-/* -----------------------------------------------------------
-   6. Owner Editing Modals & Actions
------------------------------------------------------------ */
-function updateOwnerUI() {
-  const badge = $('#owner-badge');
-  const label = $('#auth-label');
-  const icon = $('#auth-icon');
-
-  if (isOwner) {
-    badge.classList.remove('hidden');
-    label.textContent = 'دەرچوونی خاوەن';
-    icon.textContent = '✓';
-    $('#publish-panel').classList.remove('hidden');
-    $('#add-card-btn').classList.remove('hidden');
-    $('#add-timeline-btn').classList.remove('hidden');
-  } else {
-    badge.classList.add('hidden');
-    label.textContent = 'دەروازەی خاوەن';
-    icon.textContent = '🔒';
-    $('#publish-panel').classList.add('hidden');
-    $('#add-card-btn').classList.add('hidden');
-    $('#add-timeline-btn').classList.add('hidden');
-    $('#menu-editor-panel').classList.add('hidden');
-  }
-
-  renderMenu();
-  renderCards();
-  renderPosts();
-  renderTimeline();
-}
-
-function openMenuEditor() {
-  if (!isOwner) return;
-  const panel = $('#menu-editor-panel');
-  panel.classList.remove('hidden');
-  panel.innerHTML = '';
-
-  const title = document.createElement('h3');
-  title.className = 'font-kufi font-bold text-lg text-[var(--gold)] mb-4';
-  title.textContent = 'دەستکاریی مێنۆی سەرەوە';
-  panel.appendChild(title);
-
-  const topRow = document.createElement('div');
-  topRow.className = 'grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4';
-  const homeInput = document.createElement('input');
-  homeInput.value = menu.home || 'سەرەکی';
-  homeInput.placeholder = 'ناوی سەرەکی';
-  homeInput.className = 'px-3 py-2 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-sm';
-  const timeInput = document.createElement('input');
-  timeInput.value = menu.time || 'هێڵی مێژوو';
-  timeInput.placeholder = 'ناوی هێڵی مێژوو';
-  timeInput.className = 'px-3 py-2 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-sm';
-  topRow.append(homeInput, timeInput);
-  panel.appendChild(topRow);
-
-  const catList = document.createElement('div');
-  catList.className = 'space-y-2 mb-4';
-  const addCatRow = cat => {
-    const row = document.createElement('div');
-    row.className = 'flex items-center gap-2';
-    const inp = document.createElement('input');
-    inp.value = cat.name;
-    inp.dataset.id = cat.id;
-    inp.placeholder = 'ناوی بەش';
-    inp.className = 'flex-1 px-3 py-2 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-sm';
-    const del = document.createElement('button');
-    del.type = 'button';
-    del.textContent = 'سڕینەوە';
-    del.className = 'px-3 py-2 rounded-xl bg-[var(--red)]/20 text-[var(--red)] text-xs font-kufi cursor-pointer';
-    del.onclick = () => row.remove();
-    row.append(inp, del);
-    catList.appendChild(row);
-  };
-  (menu.cats || []).forEach(addCatRow);
-  panel.appendChild(catList);
-
-  const btns = document.createElement('div');
-  btns.className = 'flex flex-wrap items-center gap-2';
-  const addBtn = document.createElement('button');
-  addBtn.type = 'button';
-  addBtn.textContent = '+ بەشی نوێ';
-  addBtn.className = 'px-4 py-2 rounded-xl bg-white/10 text-sm font-kufi cursor-pointer';
-  addBtn.onclick = () => addCatRow({ id: 'c' + Date.now(), name: '' });
-
-  const saveBtn = document.createElement('button');
-  saveBtn.type = 'button';
-  saveBtn.textContent = 'پاشەکەوتکردن';
-  saveBtn.className = 'px-5 py-2 rounded-xl bg-[var(--green)] text-white text-sm font-kufi font-bold cursor-pointer';
-  saveBtn.onclick = async () => {
-    const cats = [...catList.querySelectorAll('input')]
-      .map(i => ({ id: i.dataset.id, name: i.value.trim() }))
-      .filter(c => c.name);
-    const updated = {
-      id: 'menu',
-      home: homeInput.value.trim() || 'سەرەکی',
-      time: timeInput.value.trim() || 'هێڵی مێژوو',
-      cats
-    };
-    await saveSectionDoc(updated);
-    menu = updated;
-    panel.classList.add('hidden');
-    renderMenu();
-    toast('مێنۆ پاشەکەوت کرا ✓');
-  };
-
-  const cancelBtn = document.createElement('button');
-  cancelBtn.type = 'button';
-  cancelBtn.textContent = 'داخستن';
-  cancelBtn.className = 'px-4 py-2 rounded-xl bg-white/10 text-sm font-kufi cursor-pointer';
-  cancelBtn.onclick = () => panel.classList.add('hidden');
-
-  btns.append(addBtn, saveBtn, cancelBtn);
-  panel.appendChild(btns);
-  panel.scrollIntoView({ behavior: 'smooth' });
-}
-
-function openCardEditor(existing) {
-  if (!isOwner) return;
-  const isNew = !existing;
-  const item = existing || { id: 's' + Date.now(), title: '', text: '', order: Object.keys(cardsMap).length + 1 };
-  openModal(isNew ? 'زیادکردنی بەشی نوێ' : 'دەستکاریی بەش', body => {
-    const titleInp = document.createElement('input');
-    titleInp.value = item.title;
-    titleInp.placeholder = 'ناونیشانی بەش';
-    titleInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]';
-    const textInp = document.createElement('textarea');
-    textInp.rows = 4;
-    textInp.value = item.text;
-    textInp.placeholder = 'دەق';
-    textInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]';
-    const save = document.createElement('button');
-    save.type = 'button';
-    save.textContent = 'پاشەکەوتکردن';
-    save.className = 'px-5 py-2.5 rounded-xl bg-[var(--green)] text-white font-kufi font-bold text-sm cursor-pointer';
-    save.onclick = async () => {
-      const t = titleInp.value.trim();
-      if (!t) return;
-      await saveSectionDoc({ ...item, title: t, text: textInp.value.trim() });
-      closeModal();
-      toast('بەش پاشەکەوت کرا ✓');
-    };
-    body.append(titleInp, textInp, save);
-  });
-}
-
-function openTimelineEditor(existing) {
-  if (!isOwner) return;
-  const isNew = !existing;
-  const item = existing || { id: 't' + Date.now(), year: '', text: '' };
-  openModal(isNew ? 'زیادکردنی ڕووداوی مێژوویی' : 'دەستکاریی هێڵی مێژوو', body => {
-    const yearInp = document.createElement('input');
-    yearInp.value = item.year;
-    yearInp.placeholder = 'ساڵ (بۆ نموونە: ١٩٤٦)';
-    yearInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]';
-    const textInp = document.createElement('textarea');
-    textInp.rows = 4;
-    textInp.value = item.text;
-    textInp.placeholder = 'دەقی ڕووداو…';
-    textInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]';
-    const save = document.createElement('button');
-    save.type = 'button';
-    save.textContent = 'پاشەکەوتکردن';
-    save.className = 'px-5 py-2.5 rounded-xl bg-[var(--green)] text-white font-kufi font-bold text-sm cursor-pointer';
-    save.onclick = async () => {
-      const y = yearInp.value.trim();
-      const t = textInp.value.trim();
-      if (!y || !t) return;
-      await saveSectionDoc({ ...item, year: y, text: t });
-      closeModal();
-      toast('ڕووداو پاشەکەوت کرا ✓');
-    };
-    body.append(yearInp, textInp, save);
-  });
-}
-
-function startEditPost(p) {
-  editingPostId = p.id;
-  $('#post-title').value = p.title || '';
-  $('#post-cat').value = p.cat || (menu.cats[0]?.id || 'history');
-  $('#post-img').value = p.img || '';
-  $('#post-body').value = p.body || '';
-  $('#post-submit-btn').textContent = 'نوێکردنەوەی بابەت';
-  $('#cancel-post-edit').classList.remove('hidden');
-  $('#publish-panel').scrollIntoView({ behavior: 'smooth' });
-}
-
-$('#cancel-post-edit').addEventListener('click', () => {
-  editingPostId = null;
-  $('#post-form').reset();
-  $('#post-submit-btn').textContent = 'بڵاوی بکەرەوە';
-  $('#cancel-post-edit').classList.add('hidden');
-});
-
-$('#post-form').addEventListener('submit', async e => {
-  e.preventDefault();
-  if (!isOwner) return;
-  const title = $('#post-title').value.trim();
-  const body = $('#post-body').value.trim();
-  if (!title || !body) return;
-
-  const existing = editingPostId ? posts.find(p => p.id === editingPostId) : null;
-  const id = editingPostId || 'p' + Date.now();
-  const payload = {
-    id,
-    title,
-    body,
-    img: $('#post-img').value.trim(),
-    cat: $('#post-cat').value,
-    ts: existing?.ts || Date.now(),
-    date: existing?.date || new Date().toISOString().slice(0, 10).replaceAll('-', '/')
-  };
-
-  $('#post-status').textContent = 'پاشەکەوت دەکرێت…';
-  try {
-    await savePostDoc(payload);
-    editingPostId = null;
-    $('#post-form').reset();
-    $('#post-submit-btn').textContent = 'بڵاوی بکەرەوە';
-    $('#cancel-post-edit').classList.add('hidden');
-    $('#post-status').textContent = 'بڵاو کرایەوە ✓';
-    toast('بابەت بڵاو کرایەوە ✓');
-    setTimeout(() => { $('#post-status').textContent = ''; }, 3000);
-  } catch (err) {
-    console.error(err);
-    $('#post-status').textContent = 'هەڵەیەک ڕوویدا.';
-  }
-});
-
-$('#add-card-btn').addEventListener('click', () => openCardEditor(null));
-$('#add-timeline-btn').addEventListener('click', () => openTimelineEditor(null));
-$('#search-input').addEventListener('input', renderPosts);
-$('#clear-filter-btn').addEventListener('click', () => {
-  activeFilter = '';
-  renderMenu();
-  renderPosts();
-});
-
-/* -----------------------------------------------------------
-   7. Firebase Setup & Owner-Only Authentication Lock
------------------------------------------------------------ */
-const appId = typeof __app_id !== 'undefined' ? __app_id : 'peshmerga-archive-app';
-
-async function saveSectionDoc(data) {
-  if (!db || !currentUser || !isOwner) {
-    // Fallback local state update if Firebase isn't configured
-    if (data.id === 'menu') menu = data;
-    else if (data.id.startsWith('s')) cardsMap[data.id] = data;
-    else if (data.id.startsWith('t')) timelineMap[data.id] = data;
-    renderCards();
-    renderTimeline();
-    return;
-  }
-  await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'sections', data.id), data);
-}
-
-async function savePostDoc(data) {
-  if (!db || !currentUser || !isOwner) {
-    const idx = posts.findIndex(p => p.id === data.id);
-    if (idx >= 0) posts[idx] = data;
-    else posts.unshift(data);
-    renderPosts();
-    return;
-  }
-  await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', data.id), data);
-}
-
-async function deletePostDoc(id) {
-  if (!db || !currentUser || !isOwner) {
-    posts = posts.filter(p => p.id !== id);
-    renderPosts();
-    return;
-  }
-  await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', id));
-  toast('بابەت سڕدرایەوە ✓');
-}
-
-async function claimOrCheckOwner(user) {
-  if (!db || !user || user.isAnonymous) {
-    isOwner = false;
-    updateOwnerUI();
-    return;
-  }
-
-  // If OWNER_UID is explicitly configured, strictly match it
-  if (OWNER_UID !== "YOUR_UID_HERE") {
-    isOwner = user.uid === OWNER_UID;
-    if (!isOwner) {
-      toast('ئەم هەژمارە خاوەنی ماڵپەڕەکە نییە (تەنها بۆ خوێندنەوەیە).');
-    }
-    updateOwnerUI();
-    return;
-  }
-
-  // Fallback when OWNER_UID is still placeholder: lock to first claimed owner UID
-  try {
-    const ownerRef = doc(db, 'artifacts', appId, 'public', 'data', 'meta', 'owner');
-    const snap = await getDoc(ownerRef);
-    if (!snap.exists()) {
-      await setDoc(ownerRef, { uid: user.uid, claimedAt: Date.now() });
-      ownerDocUid = user.uid;
-    } else {
-      ownerDocUid = snap.data().uid;
-    }
-    isOwner = user.uid === ownerDocUid;
-    if (!isOwner) {
-      toast('ئەم هەژمارە خاوەنی ماڵپەڕەکە نییە (تەنها بۆ خوێندنەوەیە).');
-    } else if (!snap.exists()) {
-      toast('دەسەڵاتی خاوەن بە تەواوی بۆ هەژمارەکەت قفڵ کرا ✓');
-    }
-  } catch (err) {
-    console.error('Owner check failed:', err);
-    isOwner = false;
-  }
-  updateOwnerUI();
-}
-
-function openOwnerAuthModal() {
-  if (isOwner && auth) {
-    confirmModal('دەتەوێت لە دەروازەی خاوەن بچیتە دەرەوە؟', async () => {
-      await signOut(auth);
-      await signInAnonymously(auth);
-      isOwner = false;
-      updateOwnerUI();
-      toast('دەرچوویت.');
-    });
-    return;
-  }
-
-  openModal('دەروازەی خاوەن', body => {
-    const note = document.createElement('p');
-    note.className = 'text-xs sm:text-sm text-[var(--muted)] leading-relaxed';
-    note.textContent = 'تەنها خاوەنی ماڵپەڕەکە (بە ئیمەیڵ و وشەی نهێنیی پێشوەختە دروستکراو) دەتوانێت بچێتە ژوورەوە و دەستکاریی ناوەڕۆک بکات.';
-    body.appendChild(note);
-
-    if (!auth) {
-      const warn = document.createElement('p');
-      warn.className = 'text-xs text-[var(--gold)] bg-[var(--gold)]/10 border border-[var(--gold)]/30 rounded-xl p-3';
-      warn.textContent = 'خزمەتگوزاریی Firebase لەم ژینگەیەدا چالاک نەکراوە. بۆ چوونەژوورەوەی ڕاستەقینە بەستەرەکان و OWNER_UID دابنێ.';
-      body.appendChild(warn);
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'w-full py-2.5 rounded-xl bg-[var(--gold)] text-[#071310] font-kufi font-bold text-sm cursor-pointer';
-      btn.textContent = 'چوونەژوورەوەی ناوخۆیی (تاقیکردنەوە)';
-      btn.onclick = () => {
-        isOwner = true;
-        updateOwnerUI();
-        closeModal();
-        toast('دۆخی خاوەن چالاک کرا ✓');
+      img.alt = p.title || '';
+      img.className = 'w-full h-44 object-cover cursor-zoom-in';
+      img.onerror = () => { img.style.display = 'none'; };
+      img.onclick = () => {
+        $('#lightbox-img').src = p.img;
+        $('#lightbox').classList.remove('hidden');
       };
-      body.appendChild(btn);
+      card.appendChild(img);
+    }
+    const content = document.createElement('div');
+    content.className = 'p-5 flex-1 flex flex-col gap-2';
+    const catTag = document.createElement('span');
+    catTag.className = 'self-start px-2.5 py-0.5 rounded-full text-[11px] font-kufi bg-[var(--gold)]/15 text-[var(--gold)] border border-[var(--gold)]/30';
+    catTag.textContent = catMap[p.cat] || p.cat || 'گشتی';
+    const h3 = document.createElement('h3');
+    h3.className = 'font-kufi font-bold text-base text-[var(--ink)]';
+    h3.textContent = p.title || '';
+    const body = document.createElement('p');
+    body.className = 'text-sm text-[var(--muted)] line-clamp-3';
+    body.textContent = p.body || '';
+    content.append(catTag, h3, body);
+    card.appendChild(content);
+    grid.appendChild(card);
+  });
+}
+
+function initFirebase() {
+  try {
+    const rawConfig = window.__firebase_config;
+    if (!rawConfig) {
+      renderMenu();
+      renderPosts();
       return;
     }
+    const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+    app = initializeApp(firebaseConfig);
+    auth = getAuth(app);
+    db = getFirestore(app);
 
+    onAuthStateChanged(auth, async user => {
+      currentUser = user;
+      if (user) {
+        try {
+          const ownerSnap = await getDoc(doc(db, 'artifacts', 'peshmerga', 'public', 'data', 'config', 'owner'));
+          ownerDocUid = ownerSnap.exists() ? ownerSnap.data()?.uid : null;
+        } catch {
+          ownerDocUid = null;
+        }
+        isOwner = user.uid === OWNER_UID || (ownerDocUid && user.uid === ownerDocUid);
+      } else {
+        isOwner = false;
+      }
+      updateOwnerUI();
+      renderMenu();
+      renderPosts();
+    });
+
+    const appId = window.__app_id || 'peshmerga';
+    const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
+    unsubPosts?.();
+    unsubPosts = onSnapshot(postsRef, snap => {
+      const remotePosts = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      if (remotePosts.length) {
+        posts = remotePosts.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+      }
+      renderPosts();
+    }, () => renderPosts());
+
+    const menuRef = doc(db, 'artifacts', appId, 'public', 'data', 'config', 'menu');
+    unsubSections?.();
+    unsubSections = onSnapshot(menuRef, snap => {
+      if (snap.exists()) {
+        menu = { ...DEFAULT_MENU, ...snap.data() };
+      }
+      renderMenu();
+      renderPosts();
+    }, () => renderMenu());
+
+    renderMenu();
+    renderPosts();
+  } catch (err) {
+    console.warn('Firebase init skipped:', err);
+    renderMenu();
+    renderPosts();
+  }
+}
+
+$('#back-home-btn')?.addEventListener('click', () => {
+  activePage = 'home';
+  activeFilter = '';
+  history.replaceState(null, '', '#page=home');
+  applyPageVisibility();
+  renderMenu();
+  renderPosts();
+});
+
+$('#owner-auth-btn')?.addEventListener('click', async () => {
+  if (isOwner && auth) {
+    await signOut(auth);
+    toast('چوویتە دەرەوە');
+    return;
+  }
+  openModal('دەروازەی خاوەن', body => {
     const form = document.createElement('form');
     form.className = 'space-y-3';
-
-    const emailLabel = document.createElement('label');
-    emailLabel.className = 'block text-xs font-kufi text-[var(--muted)]';
-    emailLabel.textContent = 'ئیمەیڵی خاوەن';
-
-    const emailInp = document.createElement('input');
-    emailInp.type = 'email';
-    emailInp.required = true;
-    emailInp.dir = 'ltr';
-    emailInp.autocomplete = 'email';
-    emailInp.placeholder = 'owner@example.com';
-    emailInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]';
-
-    const passLabel = document.createElement('label');
-    passLabel.className = 'block text-xs font-kufi text-[var(--muted)]';
-    passLabel.textContent = 'وشەی نهێنی';
-
-    const passInp = document.createElement('input');
-    passInp.type = 'password';
-    passInp.required = true;
-    passInp.dir = 'ltr';
-    passInp.autocomplete = 'current-password';
-    passInp.placeholder = '••••••••';
-    passInp.className = 'w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]';
-
-    const errMsg = document.createElement('div');
-    errMsg.className = 'hidden text-xs font-kufi text-[var(--red)] bg-[var(--red)]/10 border border-[var(--red)]/30 rounded-xl p-2.5';
-
-    const loginBtn = document.createElement('button');
-    loginBtn.type = 'submit';
-    loginBtn.className = 'w-full py-2.5 rounded-xl bg-gradient-to-l from-[#2ecc71] to-[#1e8f4e] text-white font-kufi font-bold text-sm hover:brightness-110 transition cursor-pointer';
-    loginBtn.textContent = 'چوونەژوورەوە';
-
-    form.append(emailLabel, emailInp, passLabel, passInp, errMsg, loginBtn);
+    form.innerHTML = `
+      <input id="owner-email" type="email" required placeholder="Email" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]">
+      <input id="owner-pass" type="password" required placeholder="Password" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]">
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-[var(--gold)] text-[#071310] font-kufi font-bold cursor-pointer">چوونەژوورەوە</button>
+    `;
     form.onsubmit = async e => {
       e.preventDefault();
-      errMsg.classList.add('hidden');
-      loginBtn.disabled = true;
-      loginBtn.textContent = 'چاوەڕوانبە…';
+      if (!auth) {
+        toast('Firebase چالاک نییە');
+        return;
+      }
       try {
-        const res = await signInWithEmailAndPassword(auth, emailInp.value.trim(), passInp.value);
-        await claimOrCheckOwner(res.user);
+        await signInWithEmailAndPassword(auth, $('#owner-email').value.trim(), $('#owner-pass').value);
         closeModal();
-      } catch (err) {
-        errMsg.textContent = 'ئیمەیڵ یان وشەی نهێنی هەڵەیە.';
-        errMsg.classList.remove('hidden');
-      } finally {
-        loginBtn.disabled = false;
-        loginBtn.textContent = 'چوونەژوورەوە';
+        toast('بەخێربێیت خاوەن');
+      } catch {
+        toast('زانیاری چوونەژوورەوە هەڵەیە');
       }
     };
     body.appendChild(form);
   });
-}
+});
 
-$('#owner-auth-btn').addEventListener('click', openOwnerAuthModal);
-
-async function initFirebase() {
-  const fallbackConfig = {
-    apiKey: "AIzaSyDSxAn7BXjmwZPbgIFstn7itwWCIP-8j1E",
-    authDomain: "peshmerga-ab1d1.firebaseapp.com",
-    projectId: "peshmerga-ab1d1",
-    storageBucket: "peshmerga-ab1d1.firebasestorage.app",
-    messagingSenderId: "981052817414"
-  };
-  const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : fallbackConfig;
-  if (!rawConfig) {
-    updateOwnerUI();
-    return;
-  }
-  try {
-    const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
-    app = initializeApp(firebaseConfig);
-    db = getFirestore(app);
-    auth = getAuth(app);
-
-    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-      await signInWithCustomToken(auth, __initial_auth_token);
-    } else {
-      await signInAnonymously(auth);
-    }
-
-    onAuthStateChanged(auth, user => {
-      currentUser = user;
-      if (unsubSections) { unsubSections(); unsubSections = null; }
-      if (unsubPosts) { unsubPosts(); unsubPosts = null; }
-      if (!user) {
-        isOwner = false;
-        updateOwnerUI();
-        return;
-      }
-      claimOrCheckOwner(user);
-
-      // Listen to sections (menu, cards, timeline)
-      unsubSections = onSnapshot(
-        collection(db, 'artifacts', appId, 'public', 'data', 'sections'),
-        snapshot => {
-          snapshot.docs.forEach(d => {
-            const x = d.data();
-            if (x.id === 'menu') menu = x;
-            else if (x.id && x.id.startsWith('s')) cardsMap[x.id] = x;
-            else if (x.id && x.id.startsWith('t')) timelineMap[x.id] = x;
-          });
-          renderMenu();
-          renderCards();
-          renderTimeline();
-        },
-        err => {
-          if (err?.code === 'permission-denied') {
-            // Fall back silently to local seed data when Firestore rules block reads
-            renderMenu();
-            renderCards();
-            renderTimeline();
-            return;
-          }
-          console.error('Sections snapshot error:', err);
-        }
-      );
-
-      // Listen to posts
-      unsubPosts = onSnapshot(
-        collection(db, 'artifacts', appId, 'public', 'data', 'posts'),
-        snapshot => {
-          if (!snapshot.empty) {
-            posts = snapshot.docs.map(d => d.data()).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-          }
-          renderPosts();
-        },
-        err => {
-          if (err?.code === 'permission-denied') {
-            // Fall back silently to local seed posts when Firestore rules block reads
-            renderPosts();
-            return;
-          }
-          console.error('Posts snapshot error:', err);
-        }
-      );
-    });
-  } catch (err) {
-    console.error('Firebase init error:', err);
-    updateOwnerUI();
-  }
-}
+$('#lightbox')?.addEventListener('click', () => $('#lightbox').classList.add('hidden'));
 
 /* -----------------------------------------------------------
    8. UI Utilities: Theme, Font Size, Parallax, Reveal
@@ -1603,6 +1125,21 @@ const observer = new IntersectionObserver(entries => {
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 // Initial render + Firebase boot
+const hashMatch = window.location.hash.match(/^#page=([^&]+)/);
+if (hashMatch) {
+  const key = decodeURIComponent(hashMatch[1]);
+  activePage = key;
+  activeFilter = (key === 'home' || key === 'time') ? '' : key;
+}
+window.addEventListener('hashchange', () => {
+  const m = window.location.hash.match(/^#page=([^&]+)/);
+  const key = m ? decodeURIComponent(m[1]) : 'home';
+  activePage = key;
+  activeFilter = (key === 'home' || key === 'time') ? '' : key;
+  applyPageVisibility();
+  renderMenu();
+  renderPosts();
+});
 updateOwnerUI();
 initFirebase();
 </script>
