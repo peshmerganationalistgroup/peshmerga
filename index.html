@@ -18,10 +18,11 @@ tailwind.config = {
         naskh: ['"Noto Naskh Arabic"', 'Tahoma', 'serif'],
       },
       colors: {
-        obsidian: '#071310',
-        panel: '#0c1f1a',
-        crimson: '#e63946',
-        emeraldGlow: '#2ecc71',
+        obsidian: '#120508',
+        panel: '#1d090f',
+        maroon: '#800020',
+        crimson: '#b11226',
+        roseGlow: '#d93850',
         solar: '#f7b718',
       }
     }
@@ -30,34 +31,36 @@ tailwind.config = {
 </script>
 <style>
   :root {
-    --bg: #071310;
-    --bg-elevated: rgba(12, 31, 26, 0.72);
-    --bg-solid: #0d221c;
-    --ink: #eef4f0;
-    --muted: #98b0a5;
-    --border: rgba(46, 204, 113, 0.18);
-    --border-strong: rgba(247, 183, 24, 0.42);
-    --red: #e63946;
-    --green: #2ecc71;
+    --bg: #120508;
+    --bg-elevated: rgba(34, 10, 17, 0.76);
+    --bg-solid: #1e080e;
+    --ink: #f7eef0;
+    --muted: #c9a7b0;
+    --border: rgba(177, 18, 38, 0.28);
+    --border-strong: rgba(247, 183, 24, 0.48);
+    --red: #9e1b32;
+    --maroon: #800020;
+    --maroon-bright: #c22544;
     --gold: #f7b718;
-    --glow: 0 18px 50px rgba(0, 0, 0, 0.45);
-    --grid-line: rgba(46, 204, 113, 0.08);
+    --glow: 0 20px 55px rgba(0, 0, 0, 0.55);
+    --grid-line: rgba(177, 18, 38, 0.11);
     color-scheme: dark;
   }
 
   :root[data-theme="light"] {
-    --bg: #f3f6f4;
-    --bg-elevated: rgba(255, 255, 255, 0.84);
+    --bg: #faf5f6;
+    --bg-elevated: rgba(255, 255, 255, 0.88);
     --bg-solid: #ffffff;
-    --ink: #10201a;
-    --muted: #4b6157;
-    --border: rgba(13, 43, 34, 0.12);
-    --border-strong: rgba(230, 57, 70, 0.35);
-    --red: #c41e2b;
-    --green: #1e8f4e;
-    --gold: #d99700;
-    --glow: 0 14px 36px rgba(13, 43, 34, 0.1);
-    --grid-line: rgba(13, 43, 34, 0.05);
+    --ink: #2b0b13;
+    --muted: #6e4550;
+    --border: rgba(128, 0, 32, 0.15);
+    --border-strong: rgba(128, 0, 32, 0.4);
+    --red: #800020;
+    --maroon: #6e001b;
+    --maroon-bright: #a61c3c;
+    --gold: #c98a00;
+    --glow: 0 14px 36px rgba(128, 0, 32, 0.12);
+    --grid-line: rgba(128, 0, 32, 0.05);
     color-scheme: light;
   }
 
@@ -74,7 +77,7 @@ tailwind.config = {
     font-family: "Noto Naskh Arabic", Tahoma, serif;
     line-height: 1.85;
     overflow-x: hidden;
-    transition: background-color 0.35s ease, color 0.35s ease;
+    transition: background-color 0.4s ease, color 0.4s ease;
   }
   h1, h2, h3, h4, nav, button, .font-kufi {
     font-family: "Noto Kufi Arabic", Tahoma, sans-serif;
@@ -85,6 +88,11 @@ tailwind.config = {
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
       linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 48px 48px;
+    animation: gridDrift 28s linear infinite;
+  }
+  @keyframes gridDrift {
+    from { background-position: 0 0; }
+    to { background-position: 48px 48px; }
   }
 
   .glass {
@@ -101,19 +109,51 @@ tailwind.config = {
     -webkit-backdrop-filter: blur(12px);
     border: 1px solid var(--border);
     border-radius: 1.15rem;
-    transition: transform 0.28s cubic-bezier(.2,.7,.2,1), border-color 0.28s ease, box-shadow 0.28s ease;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s cubic-bezier(.2,.8,.2,1), border-color 0.35s ease, box-shadow 0.35s ease;
+  }
+  .glass-card::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 30%, rgba(247, 183, 24, 0.08) 50%, transparent 70%);
+    transform: translateX(-100%);
+    transition: transform 0.7s ease;
+    pointer-events: none;
+  }
+  .glass-card:hover::after {
+    transform: translateX(100%);
   }
   .glass-card:hover {
-    transform: translateY(-5px);
+    transform: translateY(-7px) scale(1.015);
     border-color: var(--border-strong);
-    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32), 0 0 24px rgba(247, 183, 24, 0.12);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.4), 0 0 28px rgba(158, 27, 50, 0.32);
+  }
+
+  .btn-shine {
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-shine::before {
+    content: "";
+    position: absolute;
+    top: 0; left: -120%;
+    width: 60%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.28), transparent);
+    transform: skewX(-22deg);
+    animation: btnSweep 4.5s ease-in-out infinite;
+  }
+  @keyframes btnSweep {
+    0%, 70% { left: -120%; }
+    100% { left: 160%; }
   }
 
   .flag-strip {
     height: 3px;
-    background: linear-gradient(90deg, #e63946, #ffffff, #2ecc71, #f7b718, #e63946);
+    background: linear-gradient(90deg, #800020, #f7b718, #c22544, #ffffff, #800020);
     background-size: 240% 100%;
-    animation: flagFlow 10s linear infinite;
+    animation: flagFlow 8s linear infinite;
   }
   @keyframes flagFlow {
     to { background-position: 240% 0; }
@@ -127,36 +167,72 @@ tailwind.config = {
     place-content: center;
     justify-items: center;
     gap: 1.25rem;
-    background: radial-gradient(circle at 50% 42%, #13392f 0%, #071310 68%);
+    background: radial-gradient(circle at 50% 42%, #4a0b1b 0%, #120508 70%);
     color: var(--gold);
-    animation: introOut 0.7s 1.35s cubic-bezier(.7,0,.3,1) forwards;
+    animation: introOut 0.75s 1.35s cubic-bezier(.7,0,.3,1) forwards;
     pointer-events: none;
   }
   @keyframes introOut {
-    to { opacity: 0; transform: translateY(-28px); visibility: hidden; }
+    to { opacity: 0; transform: translateY(-28px) scale(1.04); visibility: hidden; }
   }
   .sun-emblem {
-    background: radial-gradient(circle, #fff3b0 0%, #f7b718 60%, #d97706 100%);
-    filter: drop-shadow(0 0 22px rgba(247, 183, 24, 0.55));
-    animation: slowSpin 38s linear infinite;
+    background: radial-gradient(circle, #fff3b0 0%, #f7b718 58%, #b85d00 100%);
+    filter: drop-shadow(0 0 26px rgba(247, 183, 24, 0.6));
+    animation: slowSpin 34s linear infinite, sunPulse 4.5s ease-in-out infinite;
   }
   @keyframes slowSpin {
     to { transform: rotate(360deg); }
+  }
+  @keyframes sunPulse {
+    0%, 100% { filter: drop-shadow(0 0 22px rgba(247, 183, 24, 0.5)); }
+    50% { filter: drop-shadow(0 0 38px rgba(247, 183, 24, 0.85)); }
+  }
+
+  .float-slow {
+    animation: floatY 6s ease-in-out infinite;
+  }
+  @keyframes floatY {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
   }
 
   .hero-wrap {
     position: relative;
     overflow: hidden;
     background:
-      radial-gradient(ellipse 80% 55% at 50% 95%, rgba(247, 183, 24, 0.18), transparent 65%),
-      radial-gradient(ellipse 60% 45% at 20% 20%, rgba(230, 57, 70, 0.14), transparent 60%),
-      radial-gradient(ellipse 70% 55% at 85% 25%, rgba(46, 204, 113, 0.16), transparent 60%),
-      linear-gradient(180deg, #06120f 0%, #0b241d 60%, #071310 100%);
+      radial-gradient(ellipse 80% 55% at 50% 95%, rgba(247, 183, 24, 0.16), transparent 65%),
+      radial-gradient(ellipse 65% 50% at 18% 18%, rgba(194, 37, 68, 0.3), transparent 60%),
+      radial-gradient(ellipse 70% 55% at 85% 25%, rgba(128, 0, 32, 0.38), transparent 60%),
+      linear-gradient(180deg, #100306 0%, #2d0711 58%, #120508 100%);
   }
   :root[data-theme="light"] .hero-wrap {
     background:
       radial-gradient(ellipse 80% 55% at 50% 95%, rgba(247, 183, 24, 0.22), transparent 65%),
-      linear-gradient(180deg, #0d2b22 0%, #164437 65%, #0d2b22 100%);
+      linear-gradient(180deg, #3b0815 0%, #5c0c20 65%, #3b0815 100%);
+  }
+
+  .hero-orb {
+    position: absolute;
+    border-radius: 9999px;
+    filter: blur(60px);
+    opacity: 0.32;
+    pointer-events: none;
+    animation: orbFloat 12s ease-in-out infinite alternate;
+  }
+  @keyframes orbFloat {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(30px, -24px) scale(1.15); }
+  }
+
+  .hero-enter {
+    animation: heroFadeUp 0.9s cubic-bezier(.2,.8,.2,1) both;
+  }
+  .hero-enter-delay-1 { animation-delay: 0.15s; }
+  .hero-enter-delay-2 { animation-delay: 0.3s; }
+  .hero-enter-delay-3 { animation-delay: 0.45s; }
+  @keyframes heroFadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
   }
 
   .mountain-back {
@@ -174,7 +250,7 @@ tailwind.config = {
     top: 0; left: 0; right: 0;
     height: 3px;
     z-index: 60;
-    background: linear-gradient(90deg, #2ecc71, #f7b718, #e63946);
+    background: linear-gradient(90deg, #800020, #f7b718, #c22544);
     transform-origin: right;
     transform: scaleX(0);
   }
@@ -194,29 +270,120 @@ tailwind.config = {
     width: 12px;
     height: 12px;
     border-radius: 9999px;
-    background: var(--red);
-    box-shadow: 0 0 0 4px var(--bg), 0 0 14px rgba(230, 57, 70, 0.7);
+    background: var(--maroon-bright);
+    box-shadow: 0 0 0 4px var(--bg), 0 0 14px rgba(194, 37, 68, 0.8);
+    animation: dotPulse 2.4s ease-in-out infinite;
+  }
+  @keyframes dotPulse {
+    0%, 100% { box-shadow: 0 0 0 4px var(--bg), 0 0 12px rgba(194, 37, 68, 0.7); }
+    50% { box-shadow: 0 0 0 7px rgba(194, 37, 68, 0.25), 0 0 22px rgba(247, 183, 24, 0.75); }
   }
 
   .reveal {
     opacity: 0;
-    transform: translateY(20px);
-    transition: opacity 0.65s ease, transform 0.65s cubic-bezier(.2,.7,.2,1);
+    transform: translateY(26px) scale(0.985);
+    transition: opacity 0.75s cubic-bezier(.2,.8,.2,1), transform 0.75s cubic-bezier(.2,.8,.2,1);
   }
   .reveal.is-visible {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
+  }
+
+  .modal-pop {
+    animation: modalPop 0.3s cubic-bezier(.2,.8,.2,1) both;
+  }
+  @keyframes modalPop {
+    from { opacity: 0; transform: scale(0.92) translateY(14px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  /* Special Animated Kurdistan Flag */
+  .flag-stage {
+    perspective: 900px;
+    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.55));
+  }
+  .flag-pole {
+    width: 6px;
+    height: 230px;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #6e5010, #ffd86b 45%, #8a6412);
+    box-shadow: 0 0 18px rgba(247, 183, 24, 0.35);
+    position: relative;
+  }
+  .flag-pole::before {
+    content: "";
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background: radial-gradient(circle at 35% 35%, #fff6c2, #f7b718 60%, #996500);
+    box-shadow: 0 0 16px rgba(247, 183, 24, 0.8);
+  }
+  .kurdistan-flag {
+    position: relative;
+    width: 260px;
+    height: 162px;
+    border-radius: 4px 10px 10px 4px;
+    overflow: hidden;
+    transform-origin: right center;
+    animation: flagWave 4.2s ease-in-out infinite;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 32px rgba(247, 183, 24, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  @media (min-width: 640px) {
+    .kurdistan-flag { width: 320px; height: 198px; }
+    .flag-pole { height: 270px; }
+  }
+  .kurdistan-flag .stripe-red { background: linear-gradient(180deg, #e61e2a, #c4121f); }
+  .kurdistan-flag .stripe-white { background: linear-gradient(180deg, #ffffff, #f2eef0); }
+  .kurdistan-flag .stripe-green { background: linear-gradient(180deg, #1b9644, #0f7a33); }
+  .flag-ripple {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      105deg,
+      rgba(255,255,255,0) 0%,
+      rgba(255,255,255,0.16) 18%,
+      rgba(0,0,0,0.22) 34%,
+      rgba(255,255,255,0.14) 52%,
+      rgba(0,0,0,0.18) 70%,
+      rgba(255,255,255,0.12) 86%,
+      rgba(0,0,0,0) 100%
+    );
+    background-size: 220% 100%;
+    animation: rippleShift 3.6s linear infinite;
+    pointer-events: none;
+  }
+  .flag-sun-svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 34%;
+    height: 54%;
+    transform: translate(-50%, -50%);
+    filter: drop-shadow(0 0 12px rgba(247, 183, 24, 0.95));
+    animation: flagSunSpin 22s linear infinite, sunPulse 3.5s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes flagWave {
+    0%, 100% { transform: rotateY(10deg) skewY(-1.2deg) translateY(0px); }
+    25% { transform: rotateY(-6deg) skewY(1.4deg) translateY(-3px); }
+    50% { transform: rotateY(14deg) skewY(-1.8deg) translateY(1px); }
+    75% { transform: rotateY(-8deg) skewY(1.1deg) translateY(-2px); }
+  }
+  @keyframes rippleShift {
+    from { background-position: 0% 0; }
+    to { background-position: 220% 0; }
+  }
+  @keyframes flagSunSpin {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
   }
 
   .no-scrollbar::-webkit-scrollbar { display: none; }
-  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-  @media (prefers-reduced-motion: reduce) {
-    #intro, .sun-emblem, .flag-strip { animation: none !important; }
-    #intro { display: none !important; }
-    .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
-    html { scroll-behavior: auto; }
-  }
 </style>
 </head>
 <body class="bg-grid min-h-screen flex flex-col">
@@ -224,24 +391,8 @@ tailwind.config = {
 <div id="scroll-prog"></div>
 
 <div id="intro" aria-hidden="true">
-  <div id="intro-sun" class="sun-emblem w-28 h-28 sm:w-32 sm:h-32"></div>
-  <p class="font-kufi font-extrabold text-xl sm:text-2xl tracking-wide text-center px-4">گروپی نەتەوەیی پێشمەرگە</p>
-</div>
-
-<div class="bg-[#050d0b] text-[#c7d9d1] text-xs border-b border-white/10">
-  <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
-    <div class="flex items-center gap-2">
-      <span class="inline-block w-2 h-2 rounded-full bg-[#2ecc71] shadow-[0_0_8px_#2ecc71]"></span>
-      <span class="font-kufi">ئەرشیفی مێژووی کورد و پێشمەرگە</span>
-    </div>
-    <div class="flex items-center gap-2">
-      <span id="owner-badge" class="hidden px-2.5 py-0.5 rounded-full bg-[#f7b718]/20 text-[#f7b718] border border-[#f7b718]/40 font-kufi text-[11px]">خاوەن</span>
-      <button id="owner-auth-btn" type="button" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-[#eef4f0] font-kufi transition flex items-center gap-1.5 cursor-pointer">
-        <span id="auth-icon">🔒</span>
-        <span id="auth-label">دەروازەی خاوەن</span>
-      </button>
-    </div>
-  </div>
+  <div id="intro-sun" class="sun-emblem w-24 h-24"></div>
+  <div class="font-kufi font-extrabold text-xl tracking-wide text-[#f7b718]">گروپی نەتەوەیی پێشمەرگە</div>
 </div>
 
 <header class="sticky top-0 z-40 glass border-x-0 border-t-0">
@@ -255,46 +406,75 @@ tailwind.config = {
     </a>
 
     <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full" id="nav-links" aria-label="بەشەکانی ماڵپەڕ"></nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <span id="owner-badge" class="hidden px-2.5 py-1 rounded-full bg-[var(--gold)]/20 text-[var(--gold)] border border-[var(--gold)]/40 font-kufi text-[11px] font-bold">خاوەن</span>
+      <button id="owner-auth-btn" type="button" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 border border-[var(--border)] text-xs font-kufi flex items-center gap-1.5 transition cursor-pointer">
+        <span id="auth-icon">🔒</span>
+        <span id="auth-label" class="hidden sm:inline">دەروازەی خاوەن</span>
+      </button>
+    </div>
   </div>
   <div class="flag-strip"></div>
 </header>
 
 <div id="ticker-bar" class="hidden bg-[var(--bg-solid)] border-b border-[var(--border)]">
   <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3 text-sm overflow-hidden">
-    <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--red)] text-white font-kufi text-xs font-bold">نوێترین</span>
+    <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--maroon)] text-white font-kufi text-xs font-bold">نوێترین</span>
     <span id="ticker-text" class="truncate text-[var(--ink)] font-medium"></span>
   </div>
 </div>
 
 <section id="top" class="hero-wrap text-white pt-16 pb-36 sm:pt-24 sm:pb-48 relative">
-  <div id="hero-sun" class="sun-emblem absolute inset-inline-end-[6%] sm:inset-inline-end-[10%] bottom-14 sm:bottom-20 w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80 opacity-90 pointer-events-none"></div>
-  <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#f7b718]/10 to-transparent pointer-events-none"></div>
+  <div class="hero-orb w-72 h-72 bg-[#800020] top-10 -start-10"></div>
+  <div class="hero-orb w-64 h-64 bg-[#f7b718] bottom-24 start-1/3" style="animation-delay: -5s;"></div>
 
-  <div class="max-w-6xl mx-auto px-4 relative z-10">
-    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-kufi text-[#ffd86b] mb-6">
-      <span class="w-2 h-2 rounded-full bg-[#e63946] animate-pulse"></span>
-      <span>ئەرشیفی مێژوویی و هەواڵ</span>
+  <div class="float-slow absolute inset-inline-end-[6%] sm:inset-inline-end-[10%] bottom-14 sm:bottom-20 pointer-events-none opacity-40 lg:opacity-25">
+    <div id="hero-sun" class="sun-emblem w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80"></div>
+  </div>
+  <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#800020]/25 to-transparent pointer-events-none"></div>
+
+  <div class="max-w-6xl mx-auto px-4 relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-10">
+    <div class="flex-1">
+      <div class="hero-enter inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs sm:text-sm font-kufi text-[#ffd86b] mb-6">
+        <span class="w-2 h-2 rounded-full bg-[#c22544] animate-pulse"></span>
+        <span>ئەرشیفی مێژوویی و هەواڵ</span>
+      </div>
+
+      <h1 class="hero-enter hero-enter-delay-1 font-kufi font-extrabold text-3xl sm:text-5xl md:text-6xl leading-tight mb-4 max-w-3xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.55)]">
+        گروپی نەتەوەیی <span class="text-[#f7b718]">پێشمەرگە</span>
+      </h1>
+      <p class="hero-enter hero-enter-delay-2 text-base sm:text-xl text-[#f0d8de] max-w-2xl mb-8 leading-relaxed">
+        ئەرشیفی مێژووی کورد و پێشمەرگە — تۆمارکردنی یادەوەری، بەڵگەنامە، و هەواڵە نیشتمانییەکان لە چوارچێوەیەکی مۆدێرن و پارێزراودا.
+      </p>
+
+      <div class="hero-enter hero-enter-delay-3 flex flex-wrap items-center gap-3">
+        <a href="#posts" class="btn-shine px-6 py-3 rounded-xl bg-gradient-to-l from-[#a61c3c] to-[#6e001b] hover:brightness-115 text-white font-kufi font-bold text-sm shadow-lg shadow-[#800020]/45 transition transform hover:-translate-y-0.5">
+          بینینی بابەتەکان
+        </a>
+        <a href="#time" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-kufi font-bold text-sm transition transform hover:-translate-y-0.5">
+          هێڵی مێژوو
+        </a>
+      </div>
     </div>
 
-    <h1 class="font-kufi font-extrabold text-3xl sm:text-5xl md:text-6xl leading-tight mb-4 max-w-3xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.5)]">
-      گروپی نەتەوەیی <span class="text-[#f7b718]">پێشمەرگە</span>
-    </h1>
-    <p class="text-base sm:text-xl text-[#d6e5de] max-w-2xl mb-8 leading-relaxed">
-      ئەرشیفی مێژووی کورد و پێشمەرگە — تۆمارکردنی یادەوەری، بەڵگەنامە، و هەواڵە نیشتمانییەکان لە چوارچێوەیەکی مۆدێرن و پارێزراودا.
-    </p>
-
-    <div class="flex flex-wrap items-center gap-3">
-      <a href="#posts" class="px-6 py-3 rounded-xl bg-gradient-to-l from-[#e63946] to-[#b51f2b] hover:brightness-110 text-white font-kufi font-bold text-sm shadow-lg shadow-[#e63946]/25 transition">
-        بینینی بابەتەکان
-      </a>
-      <a href="#time" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-kufi font-bold text-sm transition">
-        هێڵی مێژوو
-      </a>
+    <!-- Animated Kurdistan Flag Showcase -->
+    <div class="hero-enter hero-enter-delay-2 flag-stage flex flex-col items-center lg:items-end w-full lg:w-auto pt-2" aria-label="ئاڵای کوردستان">
+      <div class="flex items-start gap-0.5">
+        <div class="flag-pole shrink-0"></div>
+        <div class="kurdistan-flag grid grid-rows-3">
+          <div class="stripe-red"></div>
+          <div class="stripe-white"></div>
+          <div class="stripe-green"></div>
+          <svg id="flag-sun-svg" class="flag-sun-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
+          <div class="flag-ripple"></div>
+        </div>
+      </div>
     </div>
   </div>
 
-  <div id="m-back" class="mountain-back absolute inset-x-0 bottom-0 h-44 sm:h-56 bg-[#133b30]/80 pointer-events-none"></div>
-  <div id="m-mid" class="mountain-mid absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-[#0d2a22] pointer-events-none"></div>
+  <div id="m-back" class="mountain-back absolute inset-x-0 bottom-0 h-44 sm:h-56 bg-[#3d0a17]/80 pointer-events-none"></div>
+  <div id="m-mid" class="mountain-mid absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-[#26060f] pointer-events-none"></div>
   <div id="m-front" class="mountain-front absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-[var(--bg)] pointer-events-none transition-colors duration-300"></div>
 </section>
 
@@ -322,20 +502,20 @@ tailwind.config = {
         <p class="text-xs sm:text-sm text-[var(--muted)] mt-1">٢١ی ئازار — سەری ساڵی کوردی</p>
       </div>
       <div class="grid grid-cols-4 gap-2 sm:gap-3 w-full md:w-auto">
-        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
-          <div id="cd-days" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--green)]">٠</div>
+        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center transition hover:scale-105">
+          <div id="cd-days" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--gold)]">٠</div>
           <div class="text-[11px] sm:text-xs text-[var(--muted)]">ڕۆژ</div>
         </div>
-        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center transition hover:scale-105">
           <div id="cd-hours" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--ink)]">٠</div>
           <div class="text-[11px] sm:text-xs text-[var(--muted)]">کاتژمێر</div>
         </div>
-        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
+        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center transition hover:scale-105">
           <div id="cd-mins" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--gold)]">٠</div>
           <div class="text-[11px] sm:text-xs text-[var(--muted)]">خولەک</div>
         </div>
-        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center">
-          <div id="cd-secs" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--red)]">٠</div>
+        <div class="rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] px-3 py-3 sm:px-5 text-center transition hover:scale-105">
+          <div id="cd-secs" class="font-kufi font-extrabold text-xl sm:text-3xl text-[var(--maroon-bright)]">٠</div>
           <div class="text-[11px] sm:text-xs text-[var(--muted)]">چرکە</div>
         </div>
       </div>
@@ -346,7 +526,7 @@ tailwind.config = {
 
   <section id="anniversaries-section" class="reveal">
     <div class="flex items-center justify-between gap-4 mb-6">
-      <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">یادە نزیکەکان</h2>
+      <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--maroon-bright)] ps-3">یادە نزیکەکان</h2>
       <span class="text-xs text-[var(--muted)] font-kufi">٣ یادی داهاتوو</span>
     </div>
     <div id="anniversaries-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
@@ -354,12 +534,12 @@ tailwind.config = {
 
   <section id="sections" class="reveal">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
-      <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">بەشەکان</h2>
+      <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--maroon-bright)] ps-3">بەشەکان</h2>
       <div class="flex flex-wrap items-center gap-2">
-        <button id="manage-cats-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--gold)] text-[#071310] hover:brightness-110 font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
+        <button id="manage-cats-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--gold)] text-[#120508] hover:brightness-110 font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
           بەڕێوەبردنی بەشەکان
         </button>
-        <button id="add-card-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--green)] hover:brightness-110 text-white font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
+        <button id="add-card-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--maroon)] hover:bg-[var(--maroon-bright)] text-white font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
           + بەشی نوێ
         </button>
       </div>
@@ -376,23 +556,23 @@ tailwind.config = {
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="md:col-span-2">
           <label class="block text-xs font-kufi text-[var(--muted)] mb-1">ناونیشان</label>
-          <input id="post-title" type="text" required maxlength="200" placeholder="ناونیشانی بابەت…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
+          <input id="post-title" type="text" required maxlength="200" placeholder="ناونیشانی بابەت…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)] transition">
         </div>
         <div>
           <label class="block text-xs font-kufi text-[var(--muted)] mb-1">بەش</label>
-          <select id="post-cat" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]"></select>
+          <select id="post-cat" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)] transition"></select>
         </div>
       </div>
       <div>
         <label class="block text-xs font-kufi text-[var(--muted)] mb-1">بەستەری وێنە (تەنها https:// — ئارەزوومەندانە)</label>
-        <input id="post-img" type="url" maxlength="500" placeholder="https://..." dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
+        <input id="post-img" type="url" maxlength="500" placeholder="https://..." dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)] transition">
       </div>
       <div>
         <label class="block text-xs font-kufi text-[var(--muted)] mb-1">دەقی بابەت</label>
-        <textarea id="post-body" rows="5" required maxlength="10000" placeholder="ناوەڕۆکی بابەت لێرە بنووسە…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]"></textarea>
+        <textarea id="post-body" rows="5" required maxlength="10000" placeholder="ناوەڕۆکی بابەت لێرە بنووسە…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)] focus:outline-none focus:border-[var(--gold)] transition"></textarea>
       </div>
       <div class="flex flex-wrap items-center gap-3">
-        <button id="post-submit-btn" type="submit" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-[#2ecc71] to-[#1e8f4e] text-white font-kufi font-bold text-sm hover:brightness-110 transition cursor-pointer">
+        <button id="post-submit-btn" type="submit" class="btn-shine px-6 py-2.5 rounded-xl bg-gradient-to-l from-[#a61c3c] to-[#6e001b] text-white font-kufi font-bold text-sm hover:brightness-115 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
           بڵاوی بکەرەوە
         </button>
         <span id="post-status" class="text-sm font-kufi text-[var(--gold)]" role="status"></span>
@@ -403,15 +583,15 @@ tailwind.config = {
   <section id="posts" class="reveal">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
       <div class="flex items-center gap-3">
-        <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">بابەتەکان</h2>
-        <span id="active-filter-pill" class="hidden px-3 py-1 rounded-full bg-[var(--red)]/15 text-[var(--red)] border border-[var(--red)]/30 text-xs font-kufi items-center gap-1.5">
+        <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--maroon-bright)] ps-3">بابەتەکان</h2>
+        <span id="active-filter-pill" class="hidden px-3 py-1 rounded-full bg-[var(--maroon)]/25 text-[var(--gold)] border border-[var(--maroon-bright)]/40 text-xs font-kufi items-center gap-1.5">
           <span id="active-filter-name"></span>
           <button id="clear-filter-btn" type="button" title="پاککردنەوەی فلتەر" class="hover:text-white cursor-pointer">✕</button>
         </span>
       </div>
       <div class="relative w-full md:w-96 flex items-center gap-2">
-        <input id="search-input" type="search" maxlength="120" placeholder="گەڕان لە ناونیشان، دەق، یان بەش…" class="w-full px-4 py-2.5 rounded-full bg-[var(--bg-solid)] border border-[var(--border)] text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--gold)]">
-        <button id="search-submit-btn" type="button" class="shrink-0 px-4 py-2.5 rounded-full bg-[var(--gold)] text-[#071310] font-kufi text-xs font-bold hover:brightness-110 transition cursor-pointer">گەڕان</button>
+        <input id="search-input" type="search" maxlength="120" placeholder="گەڕان لە ناونیشان، دەق، یان بەش…" class="w-full px-4 py-2.5 rounded-full bg-[var(--bg-solid)] border border-[var(--border)] text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--gold)] transition">
+        <button id="search-submit-btn" type="button" class="shrink-0 px-4 py-2.5 rounded-full bg-[var(--gold)] text-[#120508] font-kufi text-xs font-bold hover:brightness-110 transition cursor-pointer">گەڕان</button>
         <button id="search-clear-btn" type="button" title="پاککردنەوە" class="hidden shrink-0 px-3 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-kufi cursor-pointer">✕</button>
       </div>
     </div>
@@ -421,14 +601,14 @@ tailwind.config = {
   </section>
 
   <section id="gallery-section" class="reveal hidden">
-    <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3 mb-6">گەلەری</h2>
+    <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--maroon-bright)] ps-3 mb-6">گەلەری</h2>
     <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
   </section>
 
   <section id="time" class="reveal">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
-      <h2 id="timeline-heading" class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">هێڵی مێژوو</h2>
-      <button id="add-timeline-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--green)] hover:brightness-110 text-white font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
+      <h2 id="timeline-heading" class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--maroon-bright)] ps-3">هێڵی مێژوو</h2>
+      <button id="add-timeline-btn" type="button" class="hidden px-4 py-2 rounded-xl bg-[var(--maroon)] hover:bg-[var(--maroon-bright)] text-white font-kufi text-xs sm:text-sm font-bold transition cursor-pointer">
         + ڕووداوی نوێ
       </button>
     </div>
@@ -437,37 +617,37 @@ tailwind.config = {
 
 </main>
 
-<footer class="bg-[#050d0b] text-[#d6e5de] border-t border-white/10 mt-auto">
+<footer class="bg-[#0e0306] text-[#e6cdd3] border-t border-white/10 mt-auto">
   <div class="flag-strip"></div>
   <div class="max-w-6xl mx-auto px-4 py-10 text-center space-y-2">
     <div class="font-kufi font-extrabold text-lg sm:text-xl text-[#f7b718]">گروپی نەتەوەیی پێشمەرگە</div>
-    <div class="text-sm text-[#98b0a5]" dir="ltr">Peshmerga Nationalist Group</div>
-    <div class="text-xs text-[#6f877d] pt-2">ئەرشیفی مێژووی کورد و پێشمەرگە © ٢٠٢٦</div>
+    <div class="text-sm text-[#c9a7b0]" dir="ltr">Peshmerga Nationalist Group</div>
+    <div class="text-xs text-[#916d76] pt-2">ئەرشیفی مێژووی کورد و پێشمەرگە © ٢٠٢٦</div>
   </div>
 </footer>
 
 <div class="fixed left-3 bottom-4 z-40 flex flex-col gap-2">
-  <button id="btn-top" type="button" title="بۆ سەرەوە" class="hidden w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--gold)] font-bold text-lg hover:scale-105 transition cursor-pointer">↑</button>
-  <button id="btn-theme" type="button" title="گۆڕینی دۆخ" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--gold)] text-lg hover:scale-105 transition cursor-pointer">☾</button>
-  <button id="btn-font-inc" type="button" title="گەورەکردنی دەق" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--ink)] font-kufi text-xs font-bold hover:scale-105 transition cursor-pointer">A+</button>
-  <button id="btn-font-dec" type="button" title="بچووککردنەوەی دەق" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--ink)] font-kufi text-xs font-bold hover:scale-105 transition cursor-pointer">A−</button>
+  <button id="btn-top" type="button" title="بۆ سەرەوە" class="hidden w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--gold)] font-bold text-lg hover:scale-110 transition cursor-pointer">↑</button>
+  <button id="btn-theme" type="button" title="گۆڕینی دۆخ" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--gold)] text-lg hover:scale-110 transition cursor-pointer">☾</button>
+  <button id="btn-font-inc" type="button" title="گەورەکردنی دەق" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--ink)] font-kufi text-xs font-bold hover:scale-110 transition cursor-pointer">A+</button>
+  <button id="btn-font-dec" type="button" title="بچووککردنەوەی دەق" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--ink)] font-kufi text-xs font-bold hover:scale-110 transition cursor-pointer">A−</button>
 </div>
 
 <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm p-4 flex items-center justify-center cursor-zoom-out">
-  <img id="lightbox-img" src="" alt="" class="max-w-[94vw] max-h-[88vh] rounded-xl border border-white/20 shadow-2xl">
+  <img id="lightbox-img" src="" alt="" class="max-w-[94vw] max-h-[88vh] rounded-xl border border-white/20 shadow-2xl modal-pop">
 </div>
 
 <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 flex items-center justify-center">
-  <div class="glass rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-6 border border-[var(--border-strong)] relative">
+  <div class="glass modal-pop rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-6 border border-[var(--border-strong)] relative">
     <div class="flex items-center justify-between gap-4 mb-4">
       <h3 id="modal-title" class="font-kufi font-bold text-lg text-[var(--gold)]"></h3>
-      <button id="modal-close" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm flex items-center justify-center cursor-pointer">✕</button>
+      <button id="modal-close" type="button" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-sm flex items-center justify-center cursor-pointer transition">✕</button>
     </div>
     <div id="modal-body" class="space-y-4"></div>
   </div>
 </div>
 
-<div id="toast" class="hidden fixed bottom-5 right-4 z-50 px-5 py-3 rounded-xl glass border border-[var(--gold)]/50 text-sm font-kufi text-[var(--ink)] shadow-2xl"></div>
+<div id="toast" class="hidden fixed bottom-5 right-4 z-50 px-5 py-3 rounded-xl glass border border-[var(--gold)]/50 text-sm font-kufi text-[var(--ink)] shadow-2xl modal-pop"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -481,6 +661,7 @@ import {
   getFirestore,
   doc,
   collection,
+  addDoc,
   onSnapshot,
   getDoc
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -509,6 +690,26 @@ const sunPolygon = `polygon(${sunPoints.join(',')})`;
   if (el) el.style.clipPath = sunPolygon;
 });
 
+const flagSunSvg = document.getElementById('flag-sun-svg');
+if (flagSunSvg) {
+  const pts = [];
+  for (let i = 0; i < 42; i++) {
+    const a = (i * Math.PI) / 21 - Math.PI / 2;
+    const r = i % 2 ? 23 : 48;
+    pts.push(`${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`);
+  }
+  flagSunSvg.innerHTML = `
+    <defs>
+      <radialGradient id="kSunGrad" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff4b0"/>
+        <stop offset="65%" stop-color="#f7b718"/>
+        <stop offset="100%" stop-color="#d98a00"/>
+      </radialGradient>
+    </defs>
+    <polygon points="${pts.join(' ')}" fill="url(#kSunGrad)"/>
+  `;
+}
+
 const DEFAULT_MENU = {
   home: 'سەرەکی',
   time: 'هێڵی مێژوو',
@@ -528,7 +729,7 @@ const SEED_POSTS = [
     cat: 'peshmerga',
     date: '2026/09/21',
     ts: 1758412800000,
-    img: 'https://placehold.co/800x500/0d2b22/f7b718?text=Peshmerga+Archive',
+    img: 'https://placehold.co/800x500/3d0a17/f7b718?text=Peshmerga+Archive',
     body: 'پێشمەرگە تەنیا ناوێک نییە، بەڵکو فەلسەفەی خۆڕاگری و پاراستنی ژیان و شکۆی مرۆڤی کوردە. لە سەرجەم قۆناغە سەختەکانی مێژووی هاوچەرخدا، هێزی پێشمەرگە قەڵغانی سەرەکیی بەرگری بووە.'
   },
   {
@@ -537,7 +738,7 @@ const SEED_POSTS = [
     cat: 'history',
     date: '2026/04/22',
     ts: 1745280000000,
-    img: 'https://placehold.co/800x500/133b30/eef4f0?text=Kurdistan+1898',
+    img: 'https://placehold.co/800x500/5c0c20/f7eef0?text=Kurdistan+1898',
     body: 'لە ٢٢ی نیسانی ١٨٩٨ یەکەم ژمارەی ڕۆژنامەی «کوردستان» لە قاهیرە لەلایەن میقداد مەدحەت بەدرخانەوە دەرچوو. ئەم ڕۆژە بوو بە ڕۆژی ڕۆژنامەگەریی کوردی و وەرچەرخانێک لە پاراستنی زمان و فەرهەنگی کوردیدا.'
   },
   {
@@ -546,7 +747,7 @@ const SEED_POSTS = [
     cat: 'anfal',
     date: '2026/03/16',
     ts: 1742083200000,
-    img: 'https://placehold.co/800x500/2a0f12/e63946?text=Halabja+%26+Anfal',
+    img: 'https://placehold.co/800x500/2b050f/e63946?text=Halabja+%26+Anfal',
     body: 'تۆمارکردن و پاراستنی بەڵگەنامەکانی ئەنفال و کیمیابارانی هەڵەبجە ئەرکێکی نیشتمانی و مێژووییە بۆ ئەوەی نەوەکانی داهاتوو قوربانیدانی گەلەکەیان لەبیر نەکەن.'
   }
 ];
@@ -668,7 +869,7 @@ function renderAnniversaries() {
   grid.innerHTML = '';
   events.forEach(ev => {
     const card = document.createElement('div');
-    card.className = 'glass-card p-5 border-t-4 border-t-[var(--red)]';
+    card.className = 'glass-card p-5 border-t-4 border-t-[var(--maroon-bright)]';
     const h3 = document.createElement('h3');
     h3.className = 'font-kufi font-bold text-base text-[var(--ink)] mb-1';
     h3.textContent = ev.title;
@@ -707,7 +908,7 @@ function renderMenu() {
     b.textContent = label;
     const isActive = activePage === pageKey;
     b.className = `px-3 py-1.5 rounded-lg text-xs sm:text-sm font-kufi whitespace-nowrap transition cursor-pointer ${
-      isActive ? 'bg-[var(--red)] text-white' : 'text-[var(--ink)] hover:bg-white/10'
+      isActive ? 'bg-[var(--maroon)] text-white shadow-md shadow-[#800020]/40' : 'text-[var(--ink)] hover:bg-white/10'
     }`;
     b.onclick = () => setPage(pageKey, filterId);
     return b;
@@ -831,7 +1032,7 @@ function renderPosts() {
       const img = document.createElement('img');
       img.src = p.img;
       img.alt = p.title || '';
-      img.className = 'w-full h-44 object-cover cursor-zoom-in';
+      img.className = 'w-full h-44 object-cover cursor-zoom-in transition duration-500 hover:scale-105';
       img.onerror = () => { img.style.display = 'none'; };
       img.onclick = () => {
         $('#lightbox-img').src = p.img;
@@ -855,6 +1056,71 @@ function renderPosts() {
     grid.appendChild(card);
   });
 }
+
+$('#search-submit-btn')?.addEventListener('click', () => {
+  renderPosts();
+  $('#search-clear-btn')?.classList.toggle('hidden', !$('#search-input')?.value.trim());
+});
+$('#search-input')?.addEventListener('input', () => {
+  renderPosts();
+  $('#search-clear-btn')?.classList.toggle('hidden', !$('#search-input')?.value.trim());
+});
+$('#search-clear-btn')?.addEventListener('click', () => {
+  if ($('#search-input')) $('#search-input').value = '';
+  $('#search-clear-btn')?.classList.add('hidden');
+  renderPosts();
+});
+
+$('#post-form')?.addEventListener('submit', async e => {
+  e.preventDefault();
+  const statusEl = $('#post-status');
+  const submitBtn = $('#post-submit-btn');
+
+  if (!db || !auth || !isOwner) {
+    toast('تەنها خاوەن دەتوانێت بابەت بڵاو بکاتەوە');
+    return;
+  }
+
+  const title = $('#post-title').value.trim();
+  const cat = $('#post-cat').value || 'news';
+  const rawImg = $('#post-img').value.trim();
+  const safeImg = (!rawImg || rawImg.startsWith('https://')) ? rawImg : '';
+  const body = $('#post-body').value.trim();
+
+  if (!title || !body) {
+    toast('تکایە ناونیشان و دەق بنووسە');
+    return;
+  }
+
+  const appId = window.__app_id || 'peshmerga';
+  const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
+
+  submitBtn.disabled = true;
+  if (statusEl) statusEl.textContent = 'خەریکی بڵاوکردنەوەیە…';
+
+  try {
+    const now = new Date();
+    const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
+    await addDoc(postsRef, {
+      title,
+      cat,
+      img: safeImg,
+      body,
+      date: dateStr,
+      ts: Date.now()
+    });
+    $('#post-form').reset();
+    if (statusEl) statusEl.textContent = 'بە سەرکەوتوویی بڵاوکرایەوە!';
+    toast('بابەتەکە بڵاوکرایەوە');
+    setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 3000);
+  } catch (err) {
+    console.error('Publish failed:', err);
+    if (statusEl) statusEl.textContent = `هەڵە: ${err.code || 'نەتوانرا بڵاو بکرێتەوە'}`;
+    toast(`نەتوانرا بڵاو بکرێتەوە (${err.code || 'error'})`);
+  } finally {
+    submitBtn.disabled = false;
+  }
+});
 
 function initFirebase() {
   try {
@@ -943,7 +1209,7 @@ $('#owner-auth-btn')?.addEventListener('click', async () => {
     form.innerHTML = `
       <input id="owner-email" type="email" required placeholder="Email" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]">
       <input id="owner-pass" type="password" required placeholder="Password" dir="ltr" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]">
-      <button type="submit" class="w-full py-2.5 rounded-xl bg-[var(--gold)] text-[#071310] font-kufi font-bold cursor-pointer">چوونەژوورەوە</button>
+      <button type="submit" class="btn-shine w-full py-2.5 rounded-xl bg-[var(--gold)] text-[#120508] font-kufi font-bold cursor-pointer">چوونەژوورەوە</button>
     `;
     form.onsubmit = async e => {
       e.preventDefault();
