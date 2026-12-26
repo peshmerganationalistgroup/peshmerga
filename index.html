@@ -180,6 +180,12 @@ tailwind.config = {
     filter: drop-shadow(0 0 26px rgba(247, 183, 24, 0.6));
     animation: slowSpin 34s linear infinite, sunPulse 4.5s ease-in-out infinite;
   }
+  .sun-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
+  }
   @keyframes slowSpin {
     to { transform: rotate(360deg); }
   }
@@ -297,92 +303,6 @@ tailwind.config = {
     to { opacity: 1; transform: scale(1) translateY(0); }
   }
 
-  /* Special Animated Kurdistan Flag */
-  .flag-stage {
-    perspective: 900px;
-    filter: drop-shadow(0 24px 48px rgba(0, 0, 0, 0.55));
-  }
-  .flag-pole {
-    width: 6px;
-    height: 230px;
-    border-radius: 9999px;
-    background: linear-gradient(90deg, #6e5010, #ffd86b 45%, #8a6412);
-    box-shadow: 0 0 18px rgba(247, 183, 24, 0.35);
-    position: relative;
-  }
-  .flag-pole::before {
-    content: "";
-    position: absolute;
-    top: -12px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 16px;
-    height: 16px;
-    border-radius: 9999px;
-    background: radial-gradient(circle at 35% 35%, #fff6c2, #f7b718 60%, #996500);
-    box-shadow: 0 0 16px rgba(247, 183, 24, 0.8);
-  }
-  .kurdistan-flag {
-    position: relative;
-    width: 260px;
-    height: 162px;
-    border-radius: 4px 10px 10px 4px;
-    overflow: hidden;
-    transform-origin: right center;
-    animation: flagWave 4.2s ease-in-out infinite;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 32px rgba(247, 183, 24, 0.18);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-  }
-  @media (min-width: 640px) {
-    .kurdistan-flag { width: 320px; height: 198px; }
-    .flag-pole { height: 270px; }
-  }
-  .kurdistan-flag .stripe-red { background: linear-gradient(180deg, #e61e2a, #c4121f); }
-  .kurdistan-flag .stripe-white { background: linear-gradient(180deg, #ffffff, #f2eef0); }
-  .kurdistan-flag .stripe-green { background: linear-gradient(180deg, #1b9644, #0f7a33); }
-  .flag-ripple {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      105deg,
-      rgba(255,255,255,0) 0%,
-      rgba(255,255,255,0.16) 18%,
-      rgba(0,0,0,0.22) 34%,
-      rgba(255,255,255,0.14) 52%,
-      rgba(0,0,0,0.18) 70%,
-      rgba(255,255,255,0.12) 86%,
-      rgba(0,0,0,0) 100%
-    );
-    background-size: 220% 100%;
-    animation: rippleShift 3.6s linear infinite;
-    pointer-events: none;
-  }
-  .flag-sun-svg {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    width: 34%;
-    height: 54%;
-    transform: translate(-50%, -50%);
-    filter: drop-shadow(0 0 12px rgba(247, 183, 24, 0.95));
-    animation: flagSunSpin 22s linear infinite, sunPulse 3.5s ease-in-out infinite;
-    pointer-events: none;
-  }
-  @keyframes flagWave {
-    0%, 100% { transform: rotateY(10deg) skewY(-1.2deg) translateY(0px); }
-    25% { transform: rotateY(-6deg) skewY(1.4deg) translateY(-3px); }
-    50% { transform: rotateY(14deg) skewY(-1.8deg) translateY(1px); }
-    75% { transform: rotateY(-8deg) skewY(1.1deg) translateY(-2px); }
-  }
-  @keyframes rippleShift {
-    from { background-position: 0% 0; }
-    to { background-position: 220% 0; }
-  }
-  @keyframes flagSunSpin {
-    from { transform: translate(-50%, -50%) rotate(0deg); }
-    to { transform: translate(-50%, -50%) rotate(360deg); }
-  }
-
   .no-scrollbar::-webkit-scrollbar { display: none; }
 </style>
 </head>
@@ -398,7 +318,7 @@ tailwind.config = {
 <header class="sticky top-0 z-40 glass border-x-0 border-t-0">
   <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
     <a href="#top" class="flex items-center gap-3 shrink-0 group">
-      <div id="brand-sun" class="sun-emblem w-10 h-10 sm:w-11 sm:h-11 shrink-0"></div>
+      <div id="brand-sun" class="sun-emblem w-10 h-10 sm:w-11 sm:h-11 shrink-0 rounded-full" aria-hidden="true"></div>
       <div class="leading-tight">
         <div class="font-kufi font-extrabold text-sm sm:text-base md:text-lg text-[var(--ink)] group-hover:text-[var(--gold)] transition">گروپی نەتەوەیی پێشمەرگە</div>
         <div class="text-[11px] text-[var(--muted)] hidden sm:block">Peshmerga Nationalist Group</div>
@@ -430,7 +350,7 @@ tailwind.config = {
   <div class="hero-orb w-64 h-64 bg-[#f7b718] bottom-24 start-1/3" style="animation-delay: -5s;"></div>
 
   <div class="float-slow absolute inset-inline-end-[6%] sm:inset-inline-end-[10%] bottom-14 sm:bottom-20 pointer-events-none opacity-40 lg:opacity-25">
-    <div id="hero-sun" class="sun-emblem w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80"></div>
+    <div id="hero-sun" class="sun-emblem w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full"></div>
   </div>
   <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#800020]/25 to-transparent pointer-events-none"></div>
 
@@ -455,20 +375,6 @@ tailwind.config = {
         <a href="#time" class="px-6 py-3 rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/25 text-white font-kufi font-bold text-sm transition transform hover:-translate-y-0.5">
           هێڵی مێژوو
         </a>
-      </div>
-    </div>
-
-    <!-- Animated Kurdistan Flag Showcase -->
-    <div class="hero-enter hero-enter-delay-2 flag-stage flex flex-col items-center lg:items-end w-full lg:w-auto pt-2" aria-label="ئاڵای کوردستان">
-      <div class="flex items-start gap-0.5">
-        <div class="flag-pole shrink-0"></div>
-        <div class="kurdistan-flag grid grid-rows-3">
-          <div class="stripe-red"></div>
-          <div class="stripe-white"></div>
-          <div class="stripe-green"></div>
-          <svg id="flag-sun-svg" class="flag-sun-svg" viewBox="0 0 100 100" aria-hidden="true"></svg>
-          <div class="flag-ripple"></div>
-        </div>
       </div>
     </div>
   </div>
@@ -575,19 +481,50 @@ tailwind.config = {
         <button id="post-submit-btn" type="submit" class="btn-shine px-6 py-2.5 rounded-xl bg-gradient-to-l from-[#a61c3c] to-[#6e001b] text-white font-kufi font-bold text-sm hover:brightness-115 transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
           بڵاوی بکەرەوە
         </button>
+        <button id="export-archive-btn" type="button" class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-[var(--border)] font-kufi text-xs font-bold transition cursor-pointer">
+          هەناردەکردنی ئەرشیف (JSON)
+        </button>
         <span id="post-status" class="text-sm font-kufi text-[var(--gold)]" role="status"></span>
       </div>
     </form>
   </section>
 
   <section id="posts" class="reveal">
-    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
-      <div class="flex items-center gap-3">
+    <div id="featured-post-banner" class="hidden glass rounded-2xl p-5 sm:p-6 border border-[var(--gold)]/45 mb-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 text-xs font-kufi text-[var(--gold)]">
+          <span>★</span>
+          <span>بابەتی هەڵبژێردراوی ئەرشیف</span>
+        </div>
+        <h3 id="featured-post-title" class="font-kufi font-extrabold text-lg sm:text-xl text-[var(--ink)]"></h3>
+        <p id="featured-post-excerpt" class="text-sm text-[var(--muted)] line-clamp-2"></p>
+      </div>
+      <button id="featured-read-btn" type="button" class="shrink-0 px-5 py-2.5 rounded-xl bg-[var(--gold)] text-[#120508] font-kufi text-xs sm:text-sm font-bold hover:brightness-110 transition cursor-pointer">
+        خوێندنەوەی تەواو
+      </button>
+    </div>
+
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+      <div class="flex flex-wrap items-center gap-3">
         <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--maroon-bright)] ps-3">بابەتەکان</h2>
         <span id="active-filter-pill" class="hidden px-3 py-1 rounded-full bg-[var(--maroon)]/25 text-[var(--gold)] border border-[var(--maroon-bright)]/40 text-xs font-kufi items-center gap-1.5">
           <span id="active-filter-name"></span>
           <button id="clear-filter-btn" type="button" title="پاککردنەوەی فلتەر" class="hover:text-white cursor-pointer">✕</button>
         </span>
+        <button id="saved-only-btn" type="button" class="px-3 py-1 rounded-full bg-white/5 hover:bg-white/15 border border-[var(--border)] text-xs font-kufi transition cursor-pointer">
+          ★ پاشەکەوتکراوەکان
+        </button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2">
+        <select id="post-sort" aria-label="ڕیزکردنی بابەتەکان" class="px-3 py-2 rounded-full bg-[var(--bg-solid)] border border-[var(--border)] text-xs font-kufi text-[var(--ink)] focus:outline-none focus:border-[var(--gold)] cursor-pointer">
+          <option value="newest">نوێترین</option>
+          <option value="oldest">کۆنترین</option>
+          <option value="saved">پاشەکەوتکراوەکان لەپێش</option>
+        </select>
+        <div class="inline-flex rounded-full bg-[var(--bg-solid)] border border-[var(--border)] p-0.5">
+          <button id="layout-grid-btn" type="button" class="px-3 py-1.5 rounded-full bg-[var(--maroon)] text-white text-xs font-kufi cursor-pointer">تۆڕ</button>
+          <button id="layout-list-btn" type="button" class="px-3 py-1.5 rounded-full text-[var(--muted)] hover:text-[var(--ink)] text-xs font-kufi cursor-pointer">لیست</button>
+        </div>
       </div>
       <div class="relative w-full md:w-96 flex items-center gap-2">
         <input id="search-input" type="search" maxlength="120" placeholder="گەڕان لە ناونیشان، دەق، یان بەش…" class="w-full px-4 py-2.5 rounded-full bg-[var(--bg-solid)] border border-[var(--border)] text-sm text-[var(--ink)] focus:outline-none focus:border-[var(--gold)] transition">
@@ -595,6 +532,7 @@ tailwind.config = {
         <button id="search-clear-btn" type="button" title="پاککردنەوە" class="hidden shrink-0 px-3 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-kufi cursor-pointer">✕</button>
       </div>
     </div>
+    <div id="category-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-2"></div>
     <div id="search-meta" class="text-xs font-kufi text-[var(--muted)] mb-4"></div>
 
     <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -662,6 +600,8 @@ import {
   doc,
   collection,
   addDoc,
+  updateDoc,
+  deleteDoc,
   onSnapshot,
   getDoc
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
@@ -685,30 +625,70 @@ for (let i = 0; i < 42; i++) {
   sunPoints.push(`${50 + radius * Math.cos(angle)}% ${50 + radius * Math.sin(angle)}%`);
 }
 const sunPolygon = `polygon(${sunPoints.join(',')})`;
+
+function buildSunSvg() {
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 120 120');
+  svg.setAttribute('class', 'sun-svg');
+  svg.setAttribute('role', 'img');
+  svg.setAttribute('aria-label', 'خۆری ئاڵای کوردستان');
+
+  const defs = document.createElementNS(svgNS, 'defs');
+  const grad = document.createElementNS(svgNS, 'radialGradient');
+  grad.setAttribute('id', 'kurdishSunGrad');
+  grad.setAttribute('cx', '50%');
+  grad.setAttribute('cy', '50%');
+  grad.setAttribute('r', '55%');
+
+  const stops = [
+    ['0%', '#fff6c2'],
+    ['58%', '#f7b718'],
+    ['100%', '#b85d00']
+  ];
+  stops.forEach(([offset, color]) => {
+    const s = document.createElementNS(svgNS, 'stop');
+    s.setAttribute('offset', offset);
+    s.setAttribute('stop-color', color);
+    grad.appendChild(s);
+  });
+  defs.appendChild(grad);
+  svg.appendChild(defs);
+
+  const pts = [];
+  const cx = 60;
+  const cy = 60;
+  for (let i = 0; i < 42; i++) {
+    const angle = (i * Math.PI) / 21 - Math.PI / 2;
+    const r = i % 2 === 0 ? 55 : 27;
+    pts.push(`${(cx + r * Math.cos(angle)).toFixed(2)},${(cy + r * Math.sin(angle)).toFixed(2)}`);
+  }
+
+  const poly = document.createElementNS(svgNS, 'polygon');
+  poly.setAttribute('points', pts.join(' '));
+  poly.setAttribute('fill', 'url(#kurdishSunGrad)');
+  svg.appendChild(poly);
+
+  const core = document.createElementNS(svgNS, 'circle');
+  core.setAttribute('cx', String(cx));
+  core.setAttribute('cy', String(cy));
+  core.setAttribute('r', '22');
+  core.setAttribute('fill', '#febd11');
+  svg.appendChild(core);
+
+  return svg;
+}
+
 ['intro-sun', 'brand-sun', 'hero-sun'].forEach(id => {
   const el = document.getElementById(id);
-  if (el) el.style.clipPath = sunPolygon;
+  if (!el) return;
+  el.style.clipPath = 'none';
+  el.style.webkitClipPath = 'none';
+  el.style.background = 'transparent';
+  el.style.borderRadius = '9999px';
+  el.innerHTML = '';
+  el.appendChild(buildSunSvg());
 });
-
-const flagSunSvg = document.getElementById('flag-sun-svg');
-if (flagSunSvg) {
-  const pts = [];
-  for (let i = 0; i < 42; i++) {
-    const a = (i * Math.PI) / 21 - Math.PI / 2;
-    const r = i % 2 ? 23 : 48;
-    pts.push(`${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`);
-  }
-  flagSunSvg.innerHTML = `
-    <defs>
-      <radialGradient id="kSunGrad" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#fff4b0"/>
-        <stop offset="65%" stop-color="#f7b718"/>
-        <stop offset="100%" stop-color="#d98a00"/>
-      </radialGradient>
-    </defs>
-    <polygon points="${pts.join(' ')}" fill="url(#kSunGrad)"/>
-  `;
-}
 
 const DEFAULT_MENU = {
   home: 'سەرەکی',
@@ -740,16 +720,14 @@ const SEED_POSTS = [
     ts: 1745280000000,
     img: 'https://placehold.co/800x500/5c0c20/f7eef0?text=Kurdistan+1898',
     body: 'لە ٢٢ی نیسانی ١٨٩٨ یەکەم ژمارەی ڕۆژنامەی «کوردستان» لە قاهیرە لەلایەن میقداد مەدحەت بەدرخانەوە دەرچوو. ئەم ڕۆژە بوو بە ڕۆژی ڕۆژنامەگەریی کوردی و وەرچەرخانێک لە پاراستنی زمان و فەرهەنگی کوردیدا.'
-  },
-  {
-    id: 'seed-3',
-    title: 'یادەوەریی هەڵەبجە و ئەنفال لە ویژدانی مرۆڤایەتیدا',
-    cat: 'anfal',
-    date: '2026/03/16',
-    ts: 1742083200000,
-    img: 'https://placehold.co/800x500/2b050f/e63946?text=Halabja+%26+Anfal',
-    body: 'تۆمارکردن و پاراستنی بەڵگەنامەکانی ئەنفال و کیمیابارانی هەڵەبجە ئەرکێکی نیشتمانی و مێژووییە بۆ ئەوەی نەوەکانی داهاتوو قوربانیدانی گەلەکەیان لەبیر نەکەن.'
   }
+];
+
+const SEED_TIMELINE = [
+  { id: 'tl-1', year: '١٨٩٨', title: 'دەرچوونی یەکەم ژمارەی ڕۆژنامەی کوردستان', desc: 'لە قاهیرە لەلایەن میقداد مەدحەت بەدرخانەوە.' },
+  { id: 'tl-2', year: '١٩٤٦', title: 'دامەزراندنی کۆماری کوردستان لە مەهاباد', desc: 'بەرزبوونەوەی ئاڵای کوردستان و یەکگرتنی نەتەوەیی.' },
+  { id: 'tl-3', year: '١٩٨٨', title: 'کیمیابارانی هەڵەبجە و شاڵاوەکانی ئەنفال', desc: 'تۆمارکردنی بەڵگەنامە و پاراستنی یادەوەری قوربانیان.' },
+  { id: 'tl-4', year: '١٩٩١', title: 'ڕاپەڕینی بەهاری کوردستان', desc: 'رزگارکردنی شار و ناوچەکان بە ئیرادەی گەل و پێشمەرگە.' }
 ];
 
 let app, db, auth;
@@ -758,9 +736,17 @@ let ownerDocUid = null;
 let isOwner = false;
 let unsubSections = null;
 let unsubPosts = null;
+let unsubTimeline = null;
 
 let menu = structuredClone(DEFAULT_MENU);
 let posts = [...SEED_POSTS];
+let timelineItems = [...SEED_TIMELINE];
+let editingPostId = null;
+let savedOnly = false;
+let savedIds = new Set(JSON.parse(localStorage.getItem('peshmerga_saved_posts') || '[]'));
+let likedIds = new Set(JSON.parse(localStorage.getItem('peshmerga_liked_posts') || '[]'));
+let postSort = 'newest';
+let postLayout = 'grid';
 let activeFilter = '';
 let activePage = 'home';
 
@@ -825,19 +811,56 @@ setInterval(updateCountdown, 1000);
 
 function renderStats() {
   const data = [
-    [30, 'ملیۆن کورد و زیاتر'],
-    [4, 'پارچەی کوردستان'],
-    [21, 'تیشکی خۆری ئاڵا'],
-    [128, 'ساڵ ڕۆژنامەگەریی کوردی']
+    [posts.length, 'بابەتی ئەرشیفکراو'],
+    [timelineItems.length, 'وێستگەی مێژوویی'],
+    [savedIds.size, 'پاشەکەوتکراوی تۆ'],
+    ['چوار پارچە ، یەک وڵات', 'کوردستان']
   ];
   const grid = $('#stats-grid');
   grid.innerHTML = '';
-  data.forEach(([num, label]) => {
+  data.forEach(([num, label], idx) => {
     const card = document.createElement('div');
-    card.className = 'glass-card p-5 text-center';
+    card.className = 'glass-card p-5 text-center flex flex-col items-center justify-center gap-1';
+
+    if (idx === 1) {
+      card.classList.add('cursor-pointer', 'border-t-2', 'border-t-[var(--gold)]/70');
+      card.onclick = () => {
+        activePage = 'time';
+        activeFilter = '';
+        history.replaceState(null, '', '#page=time');
+        applyPageVisibility();
+        renderMenu();
+        renderPosts();
+        $('#time')?.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      const badge = document.createElement('span');
+      badge.className = 'inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-kufi bg-[var(--maroon)]/35 text-[#ffd86b] border border-[var(--gold)]/35 mb-1';
+      badge.textContent = '☀ ١٨٩٨ — ١٩٩١';
+
+      const strong = document.createElement('div');
+      strong.className = 'font-kufi font-extrabold text-3xl sm:text-4xl text-[var(--gold)] tracking-wide';
+      strong.textContent = `${arNum(num)} قۆناغ`;
+
+      const span = document.createElement('div');
+      span.className = 'text-xs sm:text-sm text-[var(--ink)] font-kufi';
+      span.textContent = 'هێڵی مێژووی کوردستان';
+
+      const hint = document.createElement('div');
+      hint.className = 'text-[11px] text-[var(--muted)] font-kufi mt-0.5';
+      hint.textContent = 'بۆ بینین کلیک بکە ←';
+
+      card.append(badge, strong, span, hint);
+      grid.appendChild(card);
+      return;
+    }
+
     const strong = document.createElement('div');
-    strong.className = 'font-kufi font-extrabold text-3xl text-[var(--gold)] mb-1';
-    strong.textContent = arNum(num);
+    const isTextStat = typeof num === 'string';
+    strong.className = isTextStat
+      ? 'font-kufi font-extrabold text-base sm:text-xl text-[var(--gold)] mb-1 leading-snug'
+      : 'font-kufi font-extrabold text-3xl text-[var(--gold)] mb-1';
+    strong.textContent = isTextStat ? num : arNum(num);
     const span = document.createElement('div');
     span.className = 'text-xs sm:text-sm text-[var(--muted)]';
     span.textContent = label;
@@ -990,32 +1013,296 @@ function updateOwnerUI() {
 
   if (!isOwner) {
     $('#menu-editor-panel')?.classList.add('hidden');
+    editingPostId = null;
+    $('#cancel-post-edit')?.classList.add('hidden');
+    if ($('#post-submit-btn')) $('#post-submit-btn').textContent = 'بڵاوی بکەرەوە';
   }
 }
 
+function saveBookmarks() {
+  try {
+    localStorage.setItem('peshmerga_saved_posts', JSON.stringify([...savedIds]));
+    localStorage.setItem('peshmerga_liked_posts', JSON.stringify([...likedIds]));
+  } catch {}
+  renderStats();
+}
+
+function estimateReadingMinutes(text = '') {
+  const words = text.trim().split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 180));
+}
+
+function renderCategoryPills() {
+  const container = $('#category-pills');
+  if (!container) return;
+  container.innerHTML = '';
+
+  const allBtn = document.createElement('button');
+  allBtn.type = 'button';
+  allBtn.textContent = 'هەموو';
+  allBtn.className = `px-3.5 py-1.5 rounded-full text-xs font-kufi whitespace-nowrap transition cursor-pointer border ${
+    !activeFilter ? 'bg-[var(--maroon)] text-white border-[var(--gold)]/50' : 'bg-white/5 text-[var(--muted)] border-[var(--border)] hover:text-[var(--ink)]'
+  }`;
+  allBtn.onclick = () => {
+    activeFilter = '';
+    $('#active-filter-pill')?.classList.add('hidden');
+    renderCategoryPills();
+    renderPosts();
+  };
+  container.appendChild(allBtn);
+
+  (menu.cats || []).forEach(cat => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.textContent = cat.name;
+    const isSel = activeFilter === cat.id;
+    btn.className = `px-3.5 py-1.5 rounded-full text-xs font-kufi whitespace-nowrap transition cursor-pointer border ${
+      isSel ? 'bg-[var(--maroon)] text-white border-[var(--gold)]/50' : 'bg-white/5 text-[var(--muted)] border-[var(--border)] hover:text-[var(--ink)]'
+    }`;
+    btn.onclick = () => {
+      activeFilter = isSel ? '' : cat.id;
+      const pill = $('#active-filter-pill');
+      if (activeFilter) {
+        $('#active-filter-name').textContent = cat.name;
+        pill?.classList.remove('hidden');
+        pill?.classList.add('inline-flex');
+      } else {
+        pill?.classList.add('hidden');
+      }
+      renderCategoryPills();
+      renderPosts();
+    };
+    container.appendChild(btn);
+  });
+}
+
+function openPostReader(p, catName) {
+  openModal(p.title || 'بابەت', body => {
+    if (p.img && String(p.img).startsWith('https://')) {
+      const img = document.createElement('img');
+      img.src = p.img;
+      img.alt = p.title || '';
+      img.className = 'w-full h-56 object-cover rounded-xl border border-[var(--border)]';
+      body.appendChild(img);
+    }
+    const meta = document.createElement('div');
+    meta.className = 'flex flex-wrap items-center gap-2 text-xs font-kufi text-[var(--gold)]';
+    meta.textContent = `${catName} • ${p.date || ''} • ${arNum(estimateReadingMinutes(p.body))} خولەک خوێندنەوە`;
+
+    const text = document.createElement('p');
+    text.className = 'text-sm sm:text-base text-[var(--ink)] whitespace-pre-line leading-relaxed';
+    text.textContent = p.body || '';
+
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 font-kufi text-xs cursor-pointer';
+    copyBtn.textContent = 'کۆپیکردنی دەق';
+    copyBtn.onclick = () => {
+      const ta = document.createElement('textarea');
+      ta.value = `${p.title}\n\n${p.body}`;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('دەقی بابەت کۆپی کرا');
+    };
+
+    const citeBtn = document.createElement('button');
+    citeBtn.type = 'button';
+    citeBtn.className = 'px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 font-kufi text-xs cursor-pointer';
+    citeBtn.textContent = 'کۆپیکردنی سەرچاوە';
+    citeBtn.onclick = () => {
+      const citation = `«${p.title}» — گروپی نەتەوەیی پێشمەرگە (${p.date || 'ئەرشیف'})`;
+      const ta = document.createElement('textarea');
+      ta.value = citation;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      ta.remove();
+      toast('سەرچاوەی بابەت کۆپی کرا');
+    };
+
+    const likeBtn = document.createElement('button');
+    likeBtn.type = 'button';
+    const isLiked = likedIds.has(p.id);
+    likeBtn.className = `px-4 py-2 rounded-xl font-kufi text-xs cursor-pointer border ${
+      isLiked ? 'bg-[var(--maroon)] text-white border-[var(--gold)]/50' : 'bg-white/10 hover:bg-white/20 border-white/15'
+    }`;
+    likeBtn.textContent = isLiked ? '♥ پشتگیری کراوە' : '♡ پشتگیری بابەت';
+    likeBtn.onclick = () => {
+      if (likedIds.has(p.id)) likedIds.delete(p.id);
+      else likedIds.add(p.id);
+      saveBookmarks();
+      likeBtn.textContent = likedIds.has(p.id) ? '♥ پشتگیری کراوە' : '♡ پشتگیری بابەت';
+      renderPosts();
+    };
+
+    const actionsRow = document.createElement('div');
+    actionsRow.className = 'flex flex-wrap items-center gap-2 pt-2';
+    actionsRow.append(copyBtn, citeBtn, likeBtn);
+    body.append(meta, text, actionsRow);
+  });
+}
+
+function renderTimeline() {
+  const list = $('#timeline-list');
+  if (!list) return;
+  list.innerHTML = '';
+
+  timelineItems.forEach(item => {
+    const li = document.createElement('li');
+    li.className = 'timeline-node glass-card p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3';
+
+    const left = document.createElement('div');
+    const year = document.createElement('span');
+    year.className = 'inline-block px-2.5 py-0.5 rounded-full text-xs font-kufi bg-[var(--gold)]/15 text-[var(--gold)] border border-[var(--gold)]/30 mb-1';
+    year.textContent = item.year || '';
+    const h3 = document.createElement('h3');
+    h3.className = 'font-kufi font-bold text-base text-[var(--ink)]';
+    h3.textContent = item.title || '';
+    const desc = document.createElement('p');
+    desc.className = 'text-sm text-[var(--muted)] mt-1';
+    desc.textContent = item.desc || '';
+    left.append(year, h3, desc);
+    li.appendChild(left);
+
+    if (isOwner && item.id && !String(item.id).startsWith('tl-')) {
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'self-start sm:self-center px-3 py-1.5 rounded-lg bg-[#800020]/30 hover:bg-[#b11226] text-white font-kufi text-xs cursor-pointer';
+      del.textContent = 'سڕینەوە';
+      del.onclick = async () => {
+        if (!db) return;
+        try {
+          const appId = window.__app_id || 'peshmerga';
+          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'timeline', item.id));
+          toast('ڕووداوەکە سڕایەوە');
+        } catch (err) {
+          toast(`هەڵە: ${err.code || 'delete failed'}`);
+        }
+      };
+      li.appendChild(del);
+    }
+    list.appendChild(li);
+  });
+}
+
+$('#add-timeline-btn')?.addEventListener('click', () => {
+  if (!isOwner || !db) return;
+  openModal('زیادکردنی ڕووداوی مێژوویی', body => {
+    const form = document.createElement('form');
+    form.className = 'space-y-3';
+    form.innerHTML = `
+      <input id="tl-year" type="text" required maxlength="30" placeholder="ساڵ (بۆ نموونە: ١٩٩١)" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]">
+      <input id="tl-title" type="text" required maxlength="160" placeholder="ناونیشانی ڕووداو" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]">
+      <textarea id="tl-desc" rows="3" maxlength="600" placeholder="کورتەی ڕووداو…" class="w-full px-4 py-2.5 rounded-xl bg-[var(--bg-solid)] border border-[var(--border)] text-[var(--ink)]"></textarea>
+      <button type="submit" class="w-full py-2.5 rounded-xl bg-[var(--gold)] text-[#120508] font-kufi font-bold cursor-pointer">پاشەکەوتکردن</button>
+    `;
+    form.onsubmit = async e => {
+      e.preventDefault();
+      try {
+        const appId = window.__app_id || 'peshmerga';
+        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'timeline'), {
+          year: $('#tl-year').value.trim(),
+          title: $('#tl-title').value.trim(),
+          desc: $('#tl-desc').value.trim(),
+          ts: Date.now()
+        });
+        closeModal();
+        toast('ڕووداوەکە زیاد کرا');
+      } catch (err) {
+        toast(`هەڵە: ${err.code || 'save failed'}`);
+      }
+    };
+    body.appendChild(form);
+  });
+});
+
+$('#saved-only-btn')?.addEventListener('click', () => {
+  savedOnly = !savedOnly;
+  $('#saved-only-btn')?.classList.toggle('bg-[var(--gold)]/20', savedOnly);
+  $('#saved-only-btn')?.classList.toggle('text-[var(--gold)]', savedOnly);
+  renderPosts();
+});
+
+$('#post-sort')?.addEventListener('change', e => {
+  postSort = e.target.value || 'newest';
+  renderPosts();
+});
+
+$('#layout-grid-btn')?.addEventListener('click', () => {
+  postLayout = 'grid';
+  $('#layout-grid-btn')?.classList.add('bg-[var(--maroon)]', 'text-white');
+  $('#layout-grid-btn')?.classList.remove('text-[var(--muted)]');
+  $('#layout-list-btn')?.classList.remove('bg-[var(--maroon)]', 'text-white');
+  $('#layout-list-btn')?.classList.add('text-[var(--muted)]');
+  renderPosts();
+});
+
+$('#layout-list-btn')?.addEventListener('click', () => {
+  postLayout = 'list';
+  $('#layout-list-btn')?.classList.add('bg-[var(--maroon)]', 'text-white');
+  $('#layout-list-btn')?.classList.remove('text-[var(--muted)]');
+  $('#layout-grid-btn')?.classList.remove('bg-[var(--maroon)]', 'text-white');
+  $('#layout-grid-btn')?.classList.add('text-[var(--muted)]');
+  renderPosts();
+});
+
+$('#cancel-post-edit')?.addEventListener('click', () => {
+  editingPostId = null;
+  $('#post-form')?.reset();
+  $('#cancel-post-edit')?.classList.add('hidden');
+  if ($('#post-submit-btn')) $('#post-submit-btn').textContent = 'بڵاوی بکەرەوە';
+});
+
+$('#export-archive-btn')?.addEventListener('click', () => {
+  const payload = JSON.stringify({ exportedAt: new Date().toISOString(), posts, timelineItems }, null, 2);
+  const blob = new Blob([payload], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'peshmerga-archive.json';
+  a.click();
+  URL.revokeObjectURL(url);
+  toast('ئەرشیف بە سەرکەوتوویی هەناردە کرا');
+});
+
 function renderPosts() {
+  renderCategoryPills();
   const grid = $('#posts-grid');
   if (!grid) return;
   const query = ($('#search-input')?.value || '').trim().toLowerCase();
   const catMap = Object.fromEntries((menu.cats || []).map(c => [c.id, c.name]));
 
+  const featuredBanner = $('#featured-post-banner');
+  const featuredPost = posts[0];
+  if (featuredBanner && featuredPost && activePage === 'home' && !activeFilter && !savedOnly && !query) {
+    featuredBanner.classList.remove('hidden');
+    $('#featured-post-title').textContent = featuredPost.title || '';
+    $('#featured-post-excerpt').textContent = featuredPost.body || '';
+    $('#featured-read-btn').onclick = () => openPostReader(featuredPost, catMap[featuredPost.cat] || featuredPost.cat || 'گشتی');
+  } else if (featuredBanner) {
+    featuredBanner.classList.add('hidden');
+  }
+
   const filtered = posts.filter(p => {
     const matchesPage = (activePage === 'home' || activePage === 'time') ? true : p.cat === activePage;
     const matchesFilter = activeFilter ? p.cat === activeFilter : true;
+    const matchesSaved = savedOnly ? savedIds.has(p.id) : true;
     const matchesQuery = !query
       || (p.title || '').toLowerCase().includes(query)
       || (p.body || '').toLowerCase().includes(query)
       || (catMap[p.cat] || '').toLowerCase().includes(query);
-    return matchesPage && matchesFilter && matchesQuery;
+    return matchesPage && matchesFilter && matchesSaved && matchesQuery;
+  }).sort((a, b) => {
+    if (postSort === 'oldest') return (a.ts || 0) - (b.ts || 0);
+    if (postSort === 'saved') return Number(savedIds.has(b.id)) - Number(savedIds.has(a.id)) || (b.ts || 0) - (a.ts || 0);
+    return (b.ts || 0) - (a.ts || 0);
   });
 
-  const meta = $('#search-meta');
-  if (meta) {
-    meta.textContent = query
-      ? `ئەنجامی گەڕان: ${arNum(filtered.length)} بابەت`
-      : `کۆی بابەتەکان: ${arNum(filtered.length)}`;
-  }
-
+  grid.className = postLayout === 'list'
+    ? 'grid grid-cols-1 gap-4'
+    : 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5';
   grid.innerHTML = '';
   if (!filtered.length) {
     const empty = document.createElement('div');
@@ -1027,31 +1314,144 @@ function renderPosts() {
 
   filtered.forEach(p => {
     const card = document.createElement('article');
-    card.className = 'glass-card overflow-hidden flex flex-col';
+    card.className = 'glass-card overflow-hidden flex flex-col cursor-pointer';
+    const catName = catMap[p.cat] || p.cat || 'گشتی';
+    card.onclick = () => openPostReader(p, catName);
+
     if (p.img && String(p.img).startsWith('https://')) {
       const img = document.createElement('img');
       img.src = p.img;
       img.alt = p.title || '';
-      img.className = 'w-full h-44 object-cover cursor-zoom-in transition duration-500 hover:scale-105';
+      img.className = 'w-full h-44 object-cover transition duration-500 hover:scale-105';
       img.onerror = () => { img.style.display = 'none'; };
-      img.onclick = () => {
-        $('#lightbox-img').src = p.img;
-        $('#lightbox').classList.remove('hidden');
-      };
       card.appendChild(img);
     }
     const content = document.createElement('div');
     content.className = 'p-5 flex-1 flex flex-col gap-2';
+    const topRow = document.createElement('div');
+    topRow.className = 'flex items-center justify-between gap-2 flex-wrap';
     const catTag = document.createElement('span');
     catTag.className = 'self-start px-2.5 py-0.5 rounded-full text-[11px] font-kufi bg-[var(--gold)]/15 text-[var(--gold)] border border-[var(--gold)]/30';
-    catTag.textContent = catMap[p.cat] || p.cat || 'گشتی';
+    catTag.textContent = catName;
+
+    const actions = document.createElement('div');
+    actions.className = 'flex items-center gap-1.5';
+
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    const isSaved = savedIds.has(p.id);
+    saveBtn.className = `px-2 py-1 rounded-lg text-[11px] font-kufi border transition cursor-pointer ${
+      isSaved ? 'bg-[var(--gold)]/25 text-[var(--gold)] border-[var(--gold)]/50' : 'bg-white/5 text-[var(--muted)] border-white/10 hover:text-white'
+    }`;
+    saveBtn.textContent = isSaved ? '★' : '☆';
+    saveBtn.title = 'پاشەکەوتکردن';
+    saveBtn.onclick = e => {
+      e.stopPropagation();
+      if (savedIds.has(p.id)) savedIds.delete(p.id);
+      else savedIds.add(p.id);
+      saveBookmarks();
+      renderPosts();
+    };
+
+    const likeMiniBtn = document.createElement('button');
+    likeMiniBtn.type = 'button';
+    const isLiked = likedIds.has(p.id);
+    likeMiniBtn.className = `px-2 py-1 rounded-lg text-[11px] font-kufi border transition cursor-pointer ${
+      isLiked ? 'bg-[var(--maroon)]/40 text-white border-[var(--maroon-bright)]/60' : 'bg-white/5 text-[var(--muted)] border-white/10 hover:text-white'
+    }`;
+    likeMiniBtn.textContent = isLiked ? '♥' : '♡';
+    likeMiniBtn.title = 'پشتگیری';
+    likeMiniBtn.onclick = e => {
+      e.stopPropagation();
+      if (likedIds.has(p.id)) likedIds.delete(p.id);
+      else likedIds.add(p.id);
+      saveBookmarks();
+      renderPosts();
+    };
+
+    actions.append(saveBtn, likeMiniBtn);
+
+    if (isOwner && p.id && !String(p.id).startsWith('seed-')) {
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'px-2.5 py-1 rounded-lg bg-[var(--gold)]/15 hover:bg-[var(--gold)]/30 text-[var(--gold)] border border-[var(--gold)]/40 font-kufi text-[11px] transition cursor-pointer';
+      editBtn.textContent = 'دەستکاری';
+      editBtn.onclick = e => {
+        e.stopPropagation();
+        editingPostId = p.id;
+        $('#post-title').value = p.title || '';
+        $('#post-cat').value = p.cat || 'news';
+        $('#post-img').value = p.img || '';
+        $('#post-body').value = p.body || '';
+        $('#cancel-post-edit')?.classList.remove('hidden');
+        if ($('#post-submit-btn')) $('#post-submit-btn').textContent = 'نوێکردنەوە';
+        $('#publish-panel')?.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'px-2.5 py-1 rounded-lg bg-[#800020]/30 hover:bg-[#b11226] text-white border border-[#c22544]/50 font-kufi text-[11px] transition cursor-pointer';
+      delBtn.textContent = 'سڕینەوە';
+      delBtn.onclick = e => {
+        e.stopPropagation();
+        openModal('دڵنیاکردنەوەی سڕینەوە', body => {
+          const msg = document.createElement('p');
+          msg.className = 'text-sm text-[var(--ink)]';
+          msg.textContent = `دڵنیایت لە سڕینەوەی بابەتی «${p.title || ''}»؟`;
+          const modalActions = document.createElement('div');
+          modalActions.className = 'flex items-center justify-end gap-2 pt-2';
+
+          const cancelBtn = document.createElement('button');
+          cancelBtn.type = 'button';
+          cancelBtn.className = 'px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 font-kufi text-xs cursor-pointer';
+          cancelBtn.textContent = 'پاشگەزبوونەوە';
+          cancelBtn.onclick = closeModal;
+
+          const confirmBtn = document.createElement('button');
+          confirmBtn.type = 'button';
+          confirmBtn.className = 'px-4 py-2 rounded-xl bg-[#b11226] hover:bg-[#d93850] text-white font-kufi text-xs font-bold cursor-pointer';
+          confirmBtn.textContent = 'بەڵێ، بیسڕەوە';
+          confirmBtn.onclick = async () => {
+            if (!db || !isOwner) {
+              toast('تەنها خاوەن دەتوانێت بابەت بسڕێتەوە');
+              return;
+            }
+            confirmBtn.disabled = true;
+            confirmBtn.textContent = 'خەریکی سڕینەوەیە…';
+            try {
+              const appId = window.__app_id || 'peshmerga';
+              await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', p.id));
+              posts = posts.filter(item => item.id !== p.id);
+              renderPosts();
+              closeModal();
+              toast('بابەتەکە سڕایەوە');
+            } catch (err) {
+              console.error('Delete failed:', err);
+              toast(`نەتوانرا بسڕدرێتەوە (${err.code || 'error'})`);
+              confirmBtn.disabled = false;
+              confirmBtn.textContent = 'بەڵێ، بیسڕەوە';
+            }
+          };
+
+          modalActions.append(cancelBtn, confirmBtn);
+          body.append(msg, modalActions);
+        });
+      };
+      actions.append(editBtn, delBtn);
+    }
+
+    topRow.append(catTag, actions);
+
     const h3 = document.createElement('h3');
     h3.className = 'font-kufi font-bold text-base text-[var(--ink)]';
     h3.textContent = p.title || '';
     const body = document.createElement('p');
     body.className = 'text-sm text-[var(--muted)] line-clamp-3';
     body.textContent = p.body || '';
-    content.append(catTag, h3, body);
+    const readMeta = document.createElement('div');
+    readMeta.className = 'mt-auto pt-2 text-[11px] font-kufi text-[var(--muted)] flex items-center justify-between';
+    readMeta.textContent = `${p.date || ''} • ${arNum(estimateReadingMinutes(p.body))} خولەک`;
+    content.append(topRow, h3, body, readMeta);
     card.appendChild(content);
     grid.appendChild(card);
   });
@@ -1096,22 +1496,36 @@ $('#post-form')?.addEventListener('submit', async e => {
   const postsRef = collection(db, 'artifacts', appId, 'public', 'data', 'posts');
 
   submitBtn.disabled = true;
-  if (statusEl) statusEl.textContent = 'خەریکی بڵاوکردنەوەیە…';
+  if (statusEl) statusEl.textContent = editingPostId ? 'خەریکی نوێکردنەوەیە…' : 'خەریکی بڵاوکردنەوەیە…';
 
   try {
     const now = new Date();
     const dateStr = `${now.getFullYear()}/${String(now.getMonth() + 1).padStart(2, '0')}/${String(now.getDate()).padStart(2, '0')}`;
-    await addDoc(postsRef, {
-      title,
-      cat,
-      img: safeImg,
-      body,
-      date: dateStr,
-      ts: Date.now()
-    });
+    if (editingPostId) {
+      await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'posts', editingPostId), {
+        title,
+        cat,
+        img: safeImg,
+        body,
+        updatedAt: Date.now()
+      });
+      editingPostId = null;
+      $('#cancel-post-edit')?.classList.add('hidden');
+      submitBtn.textContent = 'بڵاوی بکەرەوە';
+      toast('بابەتەکە نوێکرایەوە');
+    } else {
+      await addDoc(postsRef, {
+        title,
+        cat,
+        img: safeImg,
+        body,
+        date: dateStr,
+        ts: Date.now()
+      });
+      toast('بابەتەکە بڵاوکرایەوە');
+    }
     $('#post-form').reset();
-    if (statusEl) statusEl.textContent = 'بە سەرکەوتوویی بڵاوکرایەوە!';
-    toast('بابەتەکە بڵاوکرایەوە');
+    if (statusEl) statusEl.textContent = 'بە سەرکەوتوویی پاشەکەوت کرا!';
     setTimeout(() => { if (statusEl) statusEl.textContent = ''; }, 3000);
   } catch (err) {
     console.error('Publish failed:', err);
@@ -1166,6 +1580,7 @@ function initFirebase() {
       if (remotePosts.length) {
         posts = remotePosts.sort((a, b) => (b.ts || 0) - (a.ts || 0));
       }
+      renderStats();
       renderPosts();
     }, () => renderPosts());
 
@@ -1179,8 +1594,18 @@ function initFirebase() {
       renderPosts();
     }, () => renderMenu());
 
+    const tlRef = collection(db, 'artifacts', appId, 'public', 'data', 'timeline');
+    unsubTimeline?.();
+    unsubTimeline = onSnapshot(tlRef, snap => {
+      const remoteTl = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (a.ts || 0) - (b.ts || 0));
+      timelineItems = remoteTl.length ? remoteTl : [...SEED_TIMELINE];
+      renderStats();
+      renderTimeline();
+    }, () => renderTimeline());
+
     renderMenu();
     renderPosts();
+    renderTimeline();
   } catch (err) {
     console.warn('Firebase init skipped:', err);
     renderMenu();
@@ -1248,6 +1673,16 @@ $('#btn-font-dec').addEventListener('click', () => {
 });
 $('#btn-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+window.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    closeModal();
+    $('#lightbox')?.classList.add('hidden');
+  } else if (e.key === '/' && document.activeElement?.tagName !== 'INPUT' && document.activeElement?.tagName !== 'TEXTAREA') {
+    e.preventDefault();
+    $('#search-input')?.focus();
+  }
+});
+
 window.addEventListener('scroll', () => {
   const y = window.scrollY;
   $('#btn-top').classList.toggle('hidden', y < 380);
@@ -1286,6 +1721,7 @@ window.addEventListener('hashchange', () => {
   renderPosts();
 });
 updateOwnerUI();
+renderTimeline();
 initFirebase();
 </script>
 </body>
