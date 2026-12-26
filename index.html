@@ -80,7 +80,6 @@ tailwind.config = {
     font-family: "Noto Kufi Arabic", Tahoma, sans-serif;
   }
 
-  /* Subtle ambient cyber-grid background */
   .bg-grid {
     background-image:
       linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
@@ -88,7 +87,6 @@ tailwind.config = {
     background-size: 48px 48px;
   }
 
-  /* Glassmorphism surface */
   .glass {
     background: var(--bg-elevated);
     backdrop-filter: blur(14px);
@@ -111,7 +109,6 @@ tailwind.config = {
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.32), 0 0 24px rgba(247, 183, 24, 0.12);
   }
 
-  /* Flag accent strip */
   .flag-strip {
     height: 3px;
     background: linear-gradient(90deg, #e63946, #ffffff, #2ecc71, #f7b718, #e63946);
@@ -122,7 +119,6 @@ tailwind.config = {
     to { background-position: 240% 0; }
   }
 
-  /* Intro splash curtain */
   #intro {
     position: fixed;
     inset: 0;
@@ -148,7 +144,6 @@ tailwind.config = {
     to { transform: rotate(360deg); }
   }
 
-  /* Hero section */
   .hero-wrap {
     position: relative;
     overflow: hidden;
@@ -174,7 +169,6 @@ tailwind.config = {
     clip-path: polygon(0 58%, 18% 82%, 36% 48%, 54% 80%, 72% 46%, 88% 82%, 100% 54%, 100% 100%, 0 100%);
   }
 
-  /* Scroll progress */
   #scroll-prog {
     position: fixed;
     top: 0; left: 0; right: 0;
@@ -185,7 +179,6 @@ tailwind.config = {
     transform: scaleX(0);
   }
 
-  /* Timeline line & glowing nodes */
   .timeline-track {
     border-inline-start: 2px solid rgba(247, 183, 24, 0.45);
     padding-inline-start: 1.5rem;
@@ -205,7 +198,6 @@ tailwind.config = {
     box-shadow: 0 0 0 4px var(--bg), 0 0 14px rgba(230, 57, 70, 0.7);
   }
 
-  /* Scroll reveal */
   .reveal {
     opacity: 0;
     transform: translateY(20px);
@@ -216,7 +208,6 @@ tailwind.config = {
     transform: translateY(0);
   }
 
-  /* Hide scrollbars on horizontal mobile nav */
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
@@ -230,16 +221,13 @@ tailwind.config = {
 </head>
 <body class="bg-grid min-h-screen flex flex-col">
 
-<!-- Scroll progress bar -->
 <div id="scroll-prog"></div>
 
-<!-- Intro Splash Curtain -->
 <div id="intro" aria-hidden="true">
   <div id="intro-sun" class="sun-emblem w-28 h-28 sm:w-32 sm:h-32"></div>
   <p class="font-kufi font-extrabold text-xl sm:text-2xl tracking-wide text-center px-4">گروپی نەتەوەیی پێشمەرگە</p>
 </div>
 
-<!-- Top Archive Utility Bar -->
 <div class="bg-[#050d0b] text-[#c7d9d1] text-xs border-b border-white/10">
   <div class="max-w-6xl mx-auto px-4 py-2 flex items-center justify-between gap-3">
     <div class="flex items-center gap-2">
@@ -256,10 +244,8 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- Sticky Glass Navigation -->
 <header class="sticky top-0 z-40 glass border-x-0 border-t-0">
   <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-    <!-- Brand -->
     <a href="#top" class="flex items-center gap-3 shrink-0 group">
       <div id="brand-sun" class="sun-emblem w-10 h-10 sm:w-11 sm:h-11 shrink-0"></div>
       <div class="leading-tight">
@@ -268,13 +254,11 @@ tailwind.config = {
       </div>
     </a>
 
-    <!-- Dynamic Menu -->
     <nav class="flex items-center gap-1 overflow-x-auto no-scrollbar max-w-full" id="nav-links" aria-label="بەشەکانی ماڵپەڕ"></nav>
   </div>
   <div class="flag-strip"></div>
 </header>
 
-<!-- Breaking / Latest Ticker -->
 <div id="ticker-bar" class="hidden bg-[var(--bg-solid)] border-b border-[var(--border)]">
   <div class="max-w-6xl mx-auto px-4 py-2 flex items-center gap-3 text-sm overflow-hidden">
     <span class="shrink-0 px-2.5 py-0.5 rounded-md bg-[var(--red)] text-white font-kufi text-xs font-bold">نوێترین</span>
@@ -282,12 +266,8 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- Futuristic Hero Section -->
 <section id="top" class="hero-wrap text-white pt-16 pb-36 sm:pt-24 sm:pb-48 relative">
-  <!-- Radiant 21-ray sun positioned behind mountain crest -->
   <div id="hero-sun" class="sun-emblem absolute inset-inline-end-[6%] sm:inset-inline-end-[10%] bottom-14 sm:bottom-20 w-52 h-52 sm:w-72 sm:h-72 md:w-80 md:h-80 opacity-90 pointer-events-none"></div>
-
-  <!-- Subtle futuristic horizon grid glow -->
   <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-[#f7b718]/10 to-transparent pointer-events-none"></div>
 
   <div class="max-w-6xl mx-auto px-4 relative z-10">
@@ -313,16 +293,13 @@ tailwind.config = {
     </div>
   </div>
 
-  <!-- Parallax Mountain Layers -->
   <div id="m-back" class="mountain-back absolute inset-x-0 bottom-0 h-44 sm:h-56 bg-[#133b30]/80 pointer-events-none"></div>
   <div id="m-mid" class="mountain-mid absolute inset-x-0 bottom-0 h-32 sm:h-40 bg-[#0d2a22] pointer-events-none"></div>
   <div id="m-front" class="mountain-front absolute inset-x-0 bottom-0 h-16 sm:h-20 bg-[var(--bg)] pointer-events-none transition-colors duration-300"></div>
 </section>
 
-<!-- Main Content -->
 <main class="max-w-6xl mx-auto px-4 w-full flex-1 space-y-16 sm:space-y-24 pb-20">
 
-  <!-- Dedicated Page Header (for category & timeline pages) -->
   <section id="page-header" class="hidden pt-8">
     <div class="glass rounded-2xl p-5 sm:p-7 flex flex-wrap items-center justify-between gap-4 border border-[var(--border-strong)]">
       <div>
@@ -335,10 +312,8 @@ tailwind.config = {
     </div>
   </section>
 
-  <!-- Owner Edit Notice / Menu Editor Drawer -->
   <div id="menu-editor-panel" class="hidden glass rounded-2xl p-5 sm:p-6 border border-[var(--gold)]/40"></div>
 
-  <!-- Nowruz Countdown & Key Stats -->
   <section id="home-widgets" class="reveal space-y-6 -mt-8 relative z-20">
     <div class="glass rounded-2xl p-5 sm:p-7 border border-[var(--border-strong)] flex flex-col md:flex-row items-center justify-between gap-6">
       <div class="text-center md:text-start">
@@ -366,11 +341,9 @@ tailwind.config = {
       </div>
     </div>
 
-    <!-- Key Stats Strip -->
     <div id="stats-grid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
   </section>
 
-  <!-- Upcoming Kurdish Anniversaries -->
   <section id="anniversaries-section" class="reveal">
     <div class="flex items-center justify-between gap-4 mb-6">
       <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">یادە نزیکەکان</h2>
@@ -379,7 +352,6 @@ tailwind.config = {
     <div id="anniversaries-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-4"></div>
   </section>
 
-  <!-- Topic Cards (بەشەکان) -->
   <section id="sections" class="reveal">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
       <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">بەشەکان</h2>
@@ -395,7 +367,6 @@ tailwind.config = {
     <div id="cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
   </section>
 
-  <!-- Owner Publishing Panel (Posts) -->
   <section id="publish-panel" class="hidden glass rounded-2xl p-5 sm:p-7 border border-[var(--gold)]/40">
     <div class="flex items-center justify-between gap-3 mb-5">
       <h2 class="font-kufi font-bold text-lg sm:text-xl text-[var(--gold)]">پانێڵی بڵاوکردنەوەی خاوەن</h2>
@@ -429,7 +400,6 @@ tailwind.config = {
     </form>
   </section>
 
-  <!-- Archive / Posts (بابەتەکان) -->
   <section id="posts" class="reveal">
     <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
       <div class="flex items-center gap-3">
@@ -450,13 +420,11 @@ tailwind.config = {
     <div id="posts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </section>
 
-  <!-- Image Gallery (گەلەری) -->
   <section id="gallery-section" class="reveal hidden">
     <h2 class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3 mb-6">گەلەری</h2>
     <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
   </section>
 
-  <!-- Historical Timeline (هێڵی مێژوو) -->
   <section id="time" class="reveal">
     <div class="flex flex-wrap items-center justify-between gap-3 mb-8">
       <h2 id="timeline-heading" class="font-kufi font-bold text-xl sm:text-2xl border-inline-start-4 border-[var(--red)] ps-3">هێڵی مێژوو</h2>
@@ -469,7 +437,6 @@ tailwind.config = {
 
 </main>
 
-<!-- Footer -->
 <footer class="bg-[#050d0b] text-[#d6e5de] border-t border-white/10 mt-auto">
   <div class="flag-strip"></div>
   <div class="max-w-6xl mx-auto px-4 py-10 text-center space-y-2">
@@ -479,7 +446,6 @@ tailwind.config = {
   </div>
 </footer>
 
-<!-- Floating Utility Controls -->
 <div class="fixed left-3 bottom-4 z-40 flex flex-col gap-2">
   <button id="btn-top" type="button" title="بۆ سەرەوە" class="hidden w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--gold)] font-bold text-lg hover:scale-105 transition cursor-pointer">↑</button>
   <button id="btn-theme" type="button" title="گۆڕینی دۆخ" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--gold)] text-lg hover:scale-105 transition cursor-pointer">☾</button>
@@ -487,12 +453,10 @@ tailwind.config = {
   <button id="btn-font-dec" type="button" title="بچووککردنەوەی دەق" class="w-11 h-11 rounded-full glass border-[var(--gold)]/40 text-[var(--ink)] font-kufi text-xs font-bold hover:scale-105 transition cursor-pointer">A−</button>
 </div>
 
-<!-- Lightbox Modal -->
 <div id="lightbox" class="hidden fixed inset-0 z-50 bg-black/90 backdrop-blur-sm p-4 flex items-center justify-center cursor-zoom-out">
   <img id="lightbox-img" src="" alt="" class="max-w-[94vw] max-h-[88vh] rounded-xl border border-white/20 shadow-2xl">
 </div>
 
-<!-- Generic Custom Modal (Confirm / Alert / Owner Auth / Read More) -->
 <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm p-4 flex items-center justify-center">
   <div class="glass rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-6 border border-[var(--border-strong)] relative">
     <div class="flex items-center justify-between gap-4 mb-4">
@@ -503,15 +467,12 @@ tailwind.config = {
   </div>
 </div>
 
-<!-- Toast Notification -->
 <div id="toast" class="hidden fixed bottom-5 right-4 z-50 px-5 py-3 rounded-xl glass border border-[var(--gold)]/50 text-sm font-kufi text-[var(--ink)] shadow-2xl"></div>
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
 import {
   getAuth,
-  signInAnonymously,
-  signInWithCustomToken,
   onAuthStateChanged,
   signInWithEmailAndPassword,
   signOut
@@ -519,28 +480,23 @@ import {
 import {
   getFirestore,
   doc,
-  setDoc,
-  deleteDoc,
   collection,
   onSnapshot,
   getDoc
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-/* -----------------------------------------------------------
-   0. OWNER SECURITY CONFIGURATION (ڕێکخستنی ئاسایشی خاوەن)
-   Locked strictly to your Firebase User UID.
-   
-   Recommended Firestore Security Rules:
-   match /artifacts/{appId}/public/data/{document=**} {
-     allow read: if true;
-     allow write: if request.auth != null && request.auth.uid == "UpymHBXvn6Ui0Z0Ql3NZFrd27Rb2";
-   }
------------------------------------------------------------ */
 const OWNER_UID = "UpymHBXvn6Ui0Z0Ql3NZFrd27Rb2";
 
-/* -----------------------------------------------------------
-   1. 21-Ray Kurdish Sun Clip-Path Generator
------------------------------------------------------------ */
+const FIREBASE_CONFIG = {
+  apiKey: "AIzaSyDSxAn7BXjmwZPbgIFstn7itwWCIP-8j1E",
+  authDomain: "peshmerga-ab1d1.firebaseapp.com",
+  projectId: "peshmerga-ab1d1",
+  storageBucket: "peshmerga-ab1d1.firebasestorage.app",
+  messagingSenderId: "981052817414",
+  appId: "1:981052817414:web:bd76f67600465a11094387",
+  measurementId: "G-60K0FCVBS7"
+};
+
 const sunPoints = [];
 for (let i = 0; i < 42; i++) {
   const angle = (i * Math.PI) / 21 - Math.PI / 2;
@@ -553,9 +509,6 @@ const sunPolygon = `polygon(${sunPoints.join(',')})`;
   if (el) el.style.clipPath = sunPolygon;
 });
 
-/* -----------------------------------------------------------
-   2. Default Seed Data (renders immediately even before sync)
------------------------------------------------------------ */
 const DEFAULT_MENU = {
   home: 'سەرەکی',
   time: 'هێڵی مێژوو',
@@ -567,32 +520,6 @@ const DEFAULT_MENU = {
     { id: 'news', name: 'هەواڵ' }
   ]
 };
-
-const DEFAULT_CARDS = [
-  { id: 's1', title: 'مێژوو', text: 'لە دەوڵەتە کوردییەکانی سەدەکانی ناوەڕاستەوە تا هەرێمی کوردستانی ئەمڕۆ.', order: 1 },
-  { id: 's2', title: 'پێشمەرگە', text: 'واتە ئەو کەسەی ڕووبەڕووی مەرگ دەبێتەوە. ئەمڕۆ هێزی فەرمیی هەرێمی کوردستانە.', order: 2 },
-  { id: 's3', title: 'ئەنفال و هەڵەبجە', text: 'دوو لە قووڵترین برینەکان لە یادەوەریی گەلی کورددا.', order: 3 },
-  { id: 's4', title: 'ئاڵای کوردستان', text: 'سوور بۆ خوێنی شەهیدان، سپی بۆ ئاشتی، سەوز بۆ خاک، و خۆرێکی ٢١ تیشکی بۆ نەورۆز.', order: 4 }
-];
-
-const DEFAULT_TIMELINE = [
-  { id: 't01', year: '١١٧١', text: 'سەلاحەدینی ئەیووبی دەوڵەتی ئەیووبی دامەزراند و لە ١١٨٧ قودسی گرتەوە.' },
-  { id: 't02', year: '١٥٩٧', text: 'شەرەفخانی بەدلیسی «شەرەفنامە»ی تەواو کرد.' },
-  { id: 't03', year: '١٦٩٢', text: 'ئەحمەدی خانی «مەم و زین»ی نووسی.' },
-  { id: 't04', year: '١٨٩٨', text: 'یەکەم ڕۆژنامەی کوردی بە ناوی «کوردستان» لە قاهیرە دەرچوو.' },
-  { id: 't05', year: '١٩٢٠–١٩٢٣', text: 'پەیمانی سیڤەر دەرگای ئۆتۆنۆمی و سەربەخۆیی کردەوە، بەڵام پەیمانی لۆزان دایخست.' },
-  { id: 't06', year: '١٩٤٦', text: 'کۆماری کوردستان لە مەهاباد بە سەرۆکایەتیی قازی محەممەد دامەزرا.' },
-  { id: 't07', year: '١٩٦١', text: 'شۆڕشی ئەیلوول بە ڕابەرایەتیی مەلا مستەفا بارزانی دەستی پێکرد.' },
-  { id: 't08', year: '١٩٧٥', text: 'دوای ڕێککەوتنی جەزائیر شۆڕش هەرەسی هێنا. هەر لەو ساڵەدا یەکێتیی نیشتمانیی کوردستان دامەزرا.' },
-  { id: 't09', year: '١٩٨٣', text: 'نزیکەی ٨٠٠٠ پیاو و کوڕی بارزانی بێسەروشوێن کران.' },
-  { id: 't10', year: '١٩٨٨', text: 'لە شاڵاوەکانی ئەنفالدا دەیان هەزار مەدەنی کوژران. کیمیابارانی هەڵەبجە لە ١٦ی ئازار نزیکەی ٥٠٠٠ کەسی شەهید کرد.' },
-  { id: 't11', year: '١٩٩١–١٩٩٢', text: 'ڕاپەڕین و کۆڕەو، پاشان یەکەم پەرلەمان و حکومەتی هەرێم.' },
-  { id: 't12', year: '١٩٩٤–١٩٩٨', text: 'شەڕی ناوخۆی پارتی و یەکێتی، کە بە ڕێککەوتنی واشنتۆن کۆتایی هات.' },
-  { id: 't13', year: '٢٠٠٥', text: 'دەستووری نوێی عێراق دانی بە هەرێمی کوردستاندا نا.' },
-  { id: 't14', year: '٢٠١٤', text: 'داعش جینۆسایدی ئێزدییەکانی شنگالی کرد. پێشمەرگە بە پشتیوانیی ئاسمانیی هاوپەیمانان بەرەنگاری بووەوە.' },
-  { id: 't15', year: '٢٠١٧', text: 'لە ڕیفراندۆمی سەربەخۆییدا نزیکەی ٩٣٪ گوتیان «بەڵێ». دوای چەند هەفتەیەک هێزەکانی عێراق کەرکووکیان گرتەوە.' },
-  { id: 't16', year: '٢٠٢٦', text: 'لە ٢١ی ئەیلوولدا یەکخستنەوەی هێزەکانی پێشمەرگە بە فەرمی ڕاگەیەنرا.' }
-];
 
 const SEED_POSTS = [
   {
@@ -624,9 +551,6 @@ const SEED_POSTS = [
   }
 ];
 
-/* -----------------------------------------------------------
-   3. State & Helpers
------------------------------------------------------------ */
 let app, db, auth;
 let currentUser = null;
 let ownerDocUid = null;
@@ -635,16 +559,12 @@ let unsubSections = null;
 let unsubPosts = null;
 
 let menu = structuredClone(DEFAULT_MENU);
-let cardsMap = Object.fromEntries(DEFAULT_CARDS.map(c => [c.id, c]));
-let timelineMap = Object.fromEntries(DEFAULT_TIMELINE.map(t => [t.id, t]));
 let posts = [...SEED_POSTS];
 let activeFilter = '';
-let activePage = 'home'; // 'home' | 'history' | 'peshmerga' | 'anfal' | 'docs' | 'news' | 'time'
-let editingPostId = null;
+let activePage = 'home';
 
 const $ = s => document.querySelector(s);
 const arNum = n => Number(n).toLocaleString('ar-EG');
-const parseYearNum = s => parseInt(String(s || '').replace(/[٠-٩۰-۹]/g, d => d.charCodeAt(0) & 15)) || 0;
 
 function toast(msg, ms = 3200) {
   const t = $('#toast');
@@ -671,32 +591,6 @@ $('#modal-backdrop').addEventListener('click', e => {
   if (e.target.id === 'modal-backdrop') closeModal();
 });
 
-function confirmModal(message, onConfirm) {
-  openModal('دڵنیاکردنەوە', body => {
-    const p = document.createElement('p');
-    p.className = 'text-[var(--ink)]';
-    p.textContent = message;
-    body.appendChild(p);
-    const row = document.createElement('div');
-    row.className = 'flex items-center gap-3 pt-2';
-    const yes = document.createElement('button');
-    yes.type = 'button';
-    yes.className = 'px-5 py-2 rounded-xl bg-[var(--red)] text-white font-kufi text-sm font-bold cursor-pointer';
-    yes.textContent = 'بەڵێ، بیسڕەوە';
-    yes.onclick = () => { closeModal(); onConfirm(); };
-    const no = document.createElement('button');
-    no.type = 'button';
-    no.className = 'px-5 py-2 rounded-xl bg-white/10 text-[var(--ink)] font-kufi text-sm cursor-pointer';
-    no.textContent = 'پاشگەزبوونەوە';
-    no.onclick = closeModal;
-    row.append(yes, no);
-    body.appendChild(row);
-  });
-}
-
-/* -----------------------------------------------------------
-   4. Static Widgets: Countdown, Stats, Anniversaries
------------------------------------------------------------ */
 function updateCountdown() {
   const now = new Date();
   let target = new Date(now.getFullYear(), 2, 21);
@@ -790,9 +684,6 @@ function renderAnniversaries() {
 }
 renderAnniversaries();
 
-/* -----------------------------------------------------------
-   5. Dynamic Rendering: Menu, Cards, Posts, Gallery, Timeline
------------------------------------------------------------ */
 function renderMenu() {
   const nav = $('#nav-links');
   nav.innerHTML = '';
@@ -842,19 +733,9 @@ function renderMenu() {
 
   nav.appendChild(makePageBtn(menu.time || 'هێڵی مێژوو', 'time', ''));
 
-  if (isOwner) {
-    const editBtn = document.createElement('button');
-    editBtn.type = 'button';
-    editBtn.textContent = '✎ مێنۆ';
-    editBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-kufi whitespace-nowrap bg-[var(--gold)]/20 text-[var(--gold)] border border-[var(--gold)]/40 cursor-pointer';
-    editBtn.onclick = openMenuEditor;
-    nav.appendChild(editBtn);
-  }
-
   $('#timeline-heading').textContent = menu.time || 'هێڵی مێژوو';
   applyPageVisibility();
 
-  // Sync post category select
   const sel = $('#post-cat');
   const prev = sel.value;
   sel.innerHTML = '';
@@ -872,18 +753,15 @@ function applyPageVisibility() {
   const isTimePage = activePage === 'time';
   const isCategoryPage = !isHome && !isTimePage;
 
-  // Hide home-only sections when viewing a dedicated category or timeline page
   $('#top')?.classList.toggle('hidden', !isHome);
   $('#home-widgets')?.classList.toggle('hidden', !isHome);
   $('#anniversaries-section')?.classList.toggle('hidden', !isHome);
   $('#sections')?.classList.toggle('hidden', !isHome);
   $('#gallery-section')?.classList.toggle('hidden', isCategoryPage || (isTimePage && posts.every(p => !p.img)));
 
-  // Show only the selected page's primary content
   $('#posts')?.classList.toggle('hidden', isTimePage);
   $('#time')?.classList.toggle('hidden', !isTimePage);
 
-  // Page header banner for category/timeline pages
   const pageHeader = $('#page-header');
   if (pageHeader) {
     pageHeader.classList.toggle('hidden', isHome);
@@ -980,13 +858,18 @@ function renderPosts() {
 
 function initFirebase() {
   try {
-    const rawConfig = window.__firebase_config;
+    const rawConfig = window.__firebase_config || FIREBASE_CONFIG;
     if (!rawConfig) {
       renderMenu();
       renderPosts();
       return;
     }
     const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+    if (!firebaseConfig?.apiKey || !firebaseConfig?.projectId) {
+      renderMenu();
+      renderPosts();
+      return;
+    }
     app = initializeApp(firebaseConfig);
     auth = getAuth(app);
     db = getFirestore(app);
@@ -1082,9 +965,6 @@ $('#owner-auth-btn')?.addEventListener('click', async () => {
 
 $('#lightbox')?.addEventListener('click', () => $('#lightbox').classList.add('hidden'));
 
-/* -----------------------------------------------------------
-   8. UI Utilities: Theme, Font Size, Parallax, Reveal
------------------------------------------------------------ */
 let baseFontSize = 16;
 $('#btn-theme').addEventListener('click', () => {
   const root = document.documentElement;
@@ -1124,7 +1004,6 @@ const observer = new IntersectionObserver(entries => {
 }, { threshold: 0.08 });
 document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-// Initial render + Firebase boot
 const hashMatch = window.location.hash.match(/^#page=([^&]+)/);
 if (hashMatch) {
   const key = decodeURIComponent(hashMatch[1]);
